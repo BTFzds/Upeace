@@ -1,22 +1,43 @@
+.create-page {
+  padding-top: 36rpx;
+}
+
 .area {
-  min-height: 160rpx;
   width: 100%;
+  min-height: 168rpx;
+  line-height: 1.7;
+}
+
+.form-section {
+  padding-top: 34rpx;
+}
+
+.chip-row {
+  margin-bottom: 6rpx;
+}
+
+.watcher-row {
+  margin-top: 14rpx;
 }
 
 .img-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 16rpx;
-  margin-bottom: 28rpx;
+  margin-bottom: 6rpx;
+}
+
+.img-item,
+.img-add {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 4rpx;
 }
 
 .img-item {
-  width: 180rpx;
-  height: 180rpx;
-  border-radius: 16rpx;
-  overflow: hidden;
   position: relative;
-  border: 2rpx solid #ebd6cb;
+  overflow: hidden;
+  border: 1rpx solid var(--line);
 }
 
 .img-item image {
@@ -26,26 +47,32 @@
 
 .img-del {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 44rpx;
-  height: 44rpx;
-  background: rgba(139, 30, 45, 0.85);
-  color: #fff;
+  top: 8rpx;
+  right: 8rpx;
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 50%;
+  background: rgba(30, 28, 25, 0.78);
+  color: var(--paper);
+  font-size: 26rpx;
+  line-height: 38rpx;
   text-align: center;
-  line-height: 44rpx;
-  border-radius: 0 0 0 12rpx;
 }
 
 .img-add {
-  width: 180rpx;
-  height: 180rpx;
-  border-radius: 16rpx;
-  border: 2rpx dashed #e6d28a;
-  background: #f7e8a8;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #3d2a26;
-  font-size: 24rpx;
+  border: 1rpx solid var(--line-strong);
+  color: var(--muted);
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.deadline-note {
+  margin-top: 8rpx;
+}
+
+.submit-btn {
+  margin-top: 48rpx;
 }

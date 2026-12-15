@@ -1,30 +1,69 @@
 .top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.note {
+  margin-bottom: 30rpx;
+  font-size: 22rpx;
 }
 
 .link {
-  color: #8b1e2d;
-  font-size: 24rpx;
+  color: var(--ink);
+  font-size: 22rpx;
+  border-bottom: 1rpx solid var(--line-strong);
+  padding-bottom: 2rpx;
 }
 
 .ntf {
-  margin-bottom: 16rpx;
+  padding: 28rpx 0 30rpx;
+  border-bottom: 1rpx solid var(--line);
 }
 
-.ntf.unread {
-  border-color: #8b1e2d;
-  background: #fff8f4;
+.ntf:active {
+  opacity: 0.7;
+}
+
+.ntf-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
 }
 
 .ntf-title {
-  font-weight: 700;
-  margin-bottom: 8rpx;
+  color: var(--ink-2);
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
+}
+
+.ntf.unread .ntf-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ntf-dot {
+  flex-shrink: 0;
+  width: 10rpx;
+  height: 10rpx;
+  margin-top: 16rpx;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .ntf-body {
-  color: #3d2a26;
-  margin-bottom: 8rpx;
-  font-size: 26rpx;
+  margin-top: 8rpx;
+  color: var(--ink-2);
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.ntf-time {
+  margin-top: 12rpx;
+  color: var(--faint);
+  font-size: 21rpx;
 }

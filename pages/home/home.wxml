@@ -1,26 +1,27 @@
 <view class="page home-page">
   <view class="top-bar">
-    <view>
+    <view class="header-copy">
+      <view class="eyebrow">当前圈子</view>
       <view class="circle-name">{{circleName || '未加入朋友圈'}}</view>
       <view class="muted">{{userName}}</view>
     </view>
-    <view class="fab" bindtap="goCreate">＋ 发单</view>
+    <view class="compose" bindtap="goCreate">发起</view>
   </view>
 
-  <view class="tabs chip-row">
-    <view class="chip {{tab==='mine'?'active pink':''}}" data-tab="mine" bindtap="switchTab">我发起的</view>
-    <view class="chip {{tab==='todo'?'active pink':''}}" data-tab="todo" bindtap="switchTab">待我处理</view>
-    <view class="chip {{tab==='done'?'active pink':''}}" data-tab="done" bindtap="switchTab">已办结</view>
+  <view class="view-tabs">
+    <view class="view-tab {{tab==='mine'?'active':''}}" data-tab="mine" bindtap="switchTab">我发起的</view>
+    <view class="view-tab {{tab==='todo'?'active':''}}" data-tab="todo" bindtap="switchTab">待我处理</view>
+    <view class="view-tab {{tab==='done'?'active':''}}" data-tab="done" bindtap="switchTab">已办结</view>
   </view>
 
-  <view class="filter card" style="padding:20rpx;margin:20rpx 0;">
-    <input class="field-input" placeholder="搜索标题 / 简述" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="reload" />
+  <view class="filters">
+    <input class="search-input" placeholder="搜索标题或简述" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="reload" />
     <view class="filter-row">
       <picker mode="selector" range="{{typeNames}}" value="{{typeIndex}}" bindchange="onType">
-        <view class="picker-chip">类型：{{typeNames[typeIndex]}}</view>
+        <view class="filter-item">类型 · {{typeNames[typeIndex]}}</view>
       </picker>
       <picker mode="selector" range="{{friendNames}}" value="{{friendIndex}}" bindchange="onFriend">
-        <view class="picker-chip">朋友：{{friendNames[friendIndex]}}</view>
+        <view class="filter-item">朋友 · {{friendNames[friendIndex]}}</view>
       </picker>
     </view>
   </view>
@@ -28,8 +29,8 @@
   <block wx:if="{{list.length}}">
     <ticket-card wx:for="{{list}}" wx:key="id" ticket="{{item}}" bind:open="openTicket" />
   </block>
-  <view wx:else class="empty-wrap muted">
-    <view style="font-size:56rpx;margin-bottom:12rpx;">🍋</view>
-    这里空空的，发一张工单吧
+  <view wx:else class="empty-wrap">
+    <view class="empty-title">还没有工单</view>
+    <view class="empty-sub">把一件小事交给朋友，认真批一下。</view>
   </view>
 </view>

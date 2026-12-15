@@ -2,13 +2,13 @@
   <view class="hero">
     <image class="logo" src="/images/logo.jpg" mode="aspectFit" />
     <view class="brand-title">友批事</view>
-    <view class="brand-sub">朋友之间的可爱审批局 · 小事也要正式批一下</view>
+    <view class="brand-sub">朋友之间的小决定，也值得正式一点。</view>
   </view>
 
   <view class="card form-card">
     <view class="tabs">
-      <view class="tab {{mode==='phone'?'active':''}}" data-mode="phone" bindtap="switchMode">手机号登录</view>
-      <view class="tab {{mode==='wx'?'active':''}}" data-mode="wx" bindtap="switchMode">微信登录</view>
+      <view class="tab {{mode==='phone'?'active':''}}" data-mode="phone" bindtap="switchMode">手机号</view>
+      <view class="tab {{mode==='wx'?'active':''}}" data-mode="wx" bindtap="switchMode">微信</view>
     </view>
 
     <block wx:if="{{mode==='phone'}}">
@@ -24,13 +24,13 @@
     </block>
 
     <block wx:else>
-      <view class="wx-tip muted">演示环境会模拟微信身份；正式上线接入 wx.login + 云开发即可。已用手机号注册过的账号，请先手机号登录并在「我的」绑定当前微信，避免出现两个账号。</view>
-      <button class="btn btn-primary" bindtap="onWxLogin">微信一键登录</button>
+      <view class="wx-tip muted">演示环境会模拟微信身份；上线后接入真实微信登录。</view>
+      <button class="btn btn-primary" bindtap="onWxLogin">微信登录</button>
     </block>
 
     <view class="links">
-      <text bindtap="goRegisterAdmin">我要建朋友圈（管理员）</text>
-      <text bindtap="goRegisterInvite">我有邀请码</text>
+      <text bindtap="goRegisterAdmin">创建圈子</text>
+      <text bindtap="goRegisterInvite">使用邀请码</text>
     </view>
   </view>
 </view>

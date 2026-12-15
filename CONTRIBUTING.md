@@ -81,3 +81,4 @@ reference/      原始资料快照，不参与小程序打包
 - [项目研究](docs/Palord-项目研究.md)
 - [整改前审计](docs/Palord-整改前审计.md)
 - [第一批整改记录](docs/Palord-第一批整改记录.md)
+- [视觉规范与设计提示词](docs/Palord-设计系统.md)

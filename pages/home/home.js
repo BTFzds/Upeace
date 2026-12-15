@@ -34,7 +34,7 @@ Page({
       const friends = store.listFriends()
       this.setData({
         circleName: circle ? circle.name : '',
-        userName: `${user.emoji || ''} ${user.nickname}`,
+        userName: user.nickname,
         types,
         typeNames: ['全部类型', ...types.map((t) => t.name)],
         friends,

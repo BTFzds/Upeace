@@ -1,19 +1,26 @@
 .person {
-  margin-bottom: 16rpx;
+  padding: 28rpx 0 26rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.person:last-child {
+  border-bottom: none;
 }
 
 .left {
   display: flex;
-  gap: 16rpx;
   align-items: center;
+  gap: 18rpx;
   margin-bottom: 16rpx;
 }
 
 .av {
+  flex-shrink: 0;
   width: 72rpx;
   height: 72rpx;
+  border: 1rpx solid var(--line);
   border-radius: 50%;
-  background: #f3d5c8;
+  background: #eae3d8;
 }
 
 .av.emoji {
@@ -24,17 +31,25 @@
 }
 
 .name {
-  font-weight: 650;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 600;
 }
 
 .ops {
   display: flex;
   flex-wrap: wrap;
-  gap: 20rpx;
-  font-size: 24rpx;
-  color: #8b1e2d;
+  align-items: center;
+  gap: 28rpx;
+  color: var(--ink-2);
+  font-size: 23rpx;
 }
 
 .ops .danger {
-  color: #b00020;
+  color: var(--danger);
+}
+
+.ops .muted {
+  color: var(--faint);
+  font-size: 22rpx;
 }

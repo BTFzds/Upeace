@@ -1,10 +1,10 @@
 .wrap {
-  margin-bottom: 8rpx;
+  margin: 0;
 }
 
 .del {
+  margin: -12rpx 0 22rpx;
+  color: var(--danger);
+  font-size: 22rpx;
   text-align: right;
-  color: #8b1e2d;
-  font-size: 24rpx;
-  margin: -8rpx 8rpx 20rpx;
 }

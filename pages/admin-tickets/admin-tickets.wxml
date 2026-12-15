@@ -9,5 +9,7 @@
       <view class="del" data-id="{{item.id}}" bindtap="remove">删除工单</view>
     </view>
   </block>
-  <view wx:else class="empty-wrap muted">暂无工单</view>
+  <view wx:else class="empty-wrap">
+    <view class="empty-title">暂无工单</view>
+  </view>
 </view>

@@ -1,77 +1,81 @@
 .tcard {
-  background: #fffdf9;
-  border: 2rpx solid #ebd6cb;
-  border-radius: 20rpx;
-  padding: 24rpx 26rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 8rpx 0 rgba(139, 30, 45, 0.04);
+  padding: 30rpx 0 32rpx;
+  border-bottom: 1rpx solid #ddd6ca;
 }
 
-.tcard-top {
+.tcard:active {
+  opacity: 0.72;
+}
+
+.tcard-head {
   display: flex;
-  gap: 12rpx;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 12rpx;
+}
+
+.tcard-type {
+  color: #837c71;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.tcard-state {
+  display: inline-flex;
+  align-items: center;
+  color: #837c71;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.tcard-state.open {
+  color: #8b2f22;
+}
+
+.tcard-state.open::before {
+  content: "";
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #8b2f22;
 }
 
 .tcard-title {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #3d2a26;
-  margin-bottom: 8rpx;
+  color: #1e1c19;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 1rpx;
 }
 
 .tcard-summary {
-  font-size: 24rpx;
-  color: #9a7b6f;
   display: -webkit-box;
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #837c71;
+  font-size: 25rpx;
+  line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  overflow: hidden;
-  margin-bottom: 12rpx;
 }
 
-.tcard-meta {
+.tcard-foot {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  margin-top: 18rpx;
+  color: #aba395;
   font-size: 22rpx;
-  color: #3d2a26;
-  margin-bottom: 10rpx;
+  line-height: 1.5;
 }
 
-.muted {
-  color: #9a7b6f;
+.tcard-author {
+  color: #837c71;
 }
 
-.tcard-people {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8rpx;
-}
-
-.mini-tag {
-  font-size: 20rpx;
-  padding: 4rpx 12rpx;
-  border-radius: 8rpx;
-  background: #eee;
-  color: #666;
-}
-
-.mini-tag.approved {
-  background: #d9efe4;
-  color: #2f6b4f;
-}
-
-.mini-tag.rejected {
-  background: #f4d7d7;
-  color: #8b1e2d;
-}
-
-.mini-tag.abstain {
-  background: #efe8c9;
-  color: #8a7a4a;
-}
-
-.mini-tag.pending {
-  background: #f3d5c8;
-  color: #8b1e2d;
+.tcard-time {
+  color: #aba395;
 }

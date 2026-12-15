@@ -1,21 +1,14 @@
 <view class="tcard" bindtap="onTap">
-  <view class="tcard-top">
-    <text class="tag">{{ticket.typeName}}</text>
-    <text class="tag {{ticket.status === 'closed' ? 'abstain' : 'yellow'}}">
+  <view class="tcard-head">
+    <text class="tcard-type">{{ticket.typeName}}</text>
+    <text class="tcard-state {{ticket.status === 'closed' ? 'closed' : 'open'}}">
       {{ticket.status === 'closed' ? '已办结' : '进行中'}}
     </text>
   </view>
   <view class="tcard-title">{{ticket.title}}</view>
   <view class="tcard-summary" wx:if="{{ticket.summary}}">{{ticket.summary}}</view>
-  <view class="tcard-meta">
-    <text>{{ticket.creator.emoji || '🙂'}} {{ticket.creator.nickname}}</text>
-    <text class="muted">{{timeText}}</text>
-  </view>
-  <view class="tcard-people" wx:if="{{ticket.approvers.length}}">
-    <text
-      class="mini-tag {{item.decision.status}}"
-      wx:for="{{ticket.approvers}}"
-      wx:key="id"
-    >{{item.nickname}}·{{statusMap[item.decision.status]}}</text>
+  <view class="tcard-foot">
+    <text class="tcard-author">{{ticket.creator.emoji || '·'}} {{ticket.creator.nickname}}</text>
+    <text class="tcard-time">{{timeText}}</text>
   </view>
 </view>

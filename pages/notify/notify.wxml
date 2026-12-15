@@ -1,26 +1,29 @@
 <view class="page">
   <view class="top">
-    <view class="brand-title" style="font-size:36rpx;">站内铃铛</view>
+    <view class="eyebrow">通知</view>
     <text class="link" bindtap="markAll" wx:if="{{list.length}}">全部已读</text>
   </view>
-  <view class="muted" style="margin-bottom:20rpx;">后期上线后可接微信服务通知</view>
+  <view class="muted note">仅显示当前圈子的消息。</view>
 
   <block wx:if="{{list.length}}">
     <view
-      class="card ntf {{item.read?'':'unread'}}"
+      class="ntf {{item.read?'':'unread'}}"
       wx:for="{{list}}"
       wx:key="id"
       data-id="{{item.id}}"
       data-ticket="{{item.ticketId}}"
       bindtap="open"
     >
-      <view class="ntf-title">{{item.title}}</view>
+      <view class="ntf-head">
+        <view class="ntf-title">{{item.title}}</view>
+        <view class="ntf-dot" wx:if="{{!item.read}}"></view>
+      </view>
       <view class="ntf-body">{{item.body}}</view>
-      <view class="muted">{{item.timeText}}</view>
+      <view class="muted ntf-time">{{item.timeText}}</view>
     </view>
   </block>
-  <view wx:else class="empty-wrap muted">
-    <view style="font-size:56rpx;margin-bottom:12rpx;">🔔</view>
-    暂时没有新消息
+  <view wx:else class="empty-wrap">
+    <view class="empty-title">暂时没有消息</view>
+    <view class="empty-sub">有新动静时会出现在这里。</view>
   </view>
 </view>

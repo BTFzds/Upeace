@@ -8,13 +8,7 @@ Component({
     }
   },
   data: {
-    timeText: '',
-    statusMap: {
-      pending: '待处理',
-      approved: '通过',
-      rejected: '驳回',
-      abstain: '弃权'
-    }
+    timeText: ''
   },
   observers: {
     ticket(t) {

@@ -1,23 +1,35 @@
+.invite-note {
+  margin: 18rpx 0 26rpx;
+  font-size: 23rpx;
+}
+
 .item {
-  margin-bottom: 16rpx;
+  padding: 30rpx 0 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
 }
 
 .code {
-  font-size: 44rpx;
-  font-weight: 700;
-  letter-spacing: 6rpx;
-  color: #8b1e2d;
   margin-bottom: 8rpx;
+  color: var(--ink);
+  font-family: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+  font-size: 46rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 8rpx;
 }
 
 .ops {
   display: flex;
-  gap: 24rpx;
-  margin-top: 12rpx;
-  color: #8b1e2d;
-  font-size: 24rpx;
+  gap: 30rpx;
+  margin-top: 14rpx;
+  color: var(--ink-2);
+  font-size: 23rpx;
 }
 
 .danger {
-  color: #b00020;
+  color: var(--danger);
 }

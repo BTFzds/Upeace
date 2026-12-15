@@ -12,7 +12,7 @@ Page({
     emoji: '🦊',
     circleName: '',
     inviteCode: '',
-    emojiList: ['🦊', '🐻', '🐰', '🐱', '🐯', '🐼', '🐨', '🐥', '✨', '🌸', '🍋', '☕']
+    emojiList: ['🦊', '🐻', '🐰', '🐱', '🐼', '✨']
   },
 
   onLoad(query) {

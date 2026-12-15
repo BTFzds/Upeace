@@ -1,214 +1,310 @@
-/** 友批事全局主题：米粉 / 淡黄 / 米白 / 深红 + 手账便签风 **/
-page {
-  --pink: #f3d5c8;
-  --yellow: #f7e8a8;
-  --cream: #faf7f2;
-  --crimson: #8b1e2d;
-  --ink: #3d2a26;
-  --muted: #9a7b6f;
-  --line: #ebd6cb;
-  --card: #fffdf9;
-  --ok: #2f6b4f;
-  --reject: #8b1e2d;
-  --abstain: #8a7a4a;
+/**
+ * Palord / 友批事
+ * 视觉方向：暖白纸张、墨色文字、少量朱砂红、衬线标题、细线分隔。
+ * 不做渐变、玻璃拟态、贴纸装饰和重投影。
+ */
 
-  background: var(--cream);
+page {
+  --paper: #f4f1ea;
+  --surface: #fcfaf5;
+  --ink: #1e1c19;
+  --ink-2: #4c4841;
+  --muted: #837c71;
+  --faint: #aba395;
+  --line: #ddd6ca;
+  --line-strong: #c8bfb1;
+  --accent: #8b2f22;
+  --accent-soft: #efe2dc;
+  --ok: #355b48;
+  --warn: #88673a;
+  --danger: #8b2f22;
+
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  background: var(--paper);
   color: var(--ink);
+  font-family: var(--sans);
   font-size: 28rpx;
-  line-height: 1.5;
+  line-height: 1.65;
   box-sizing: border-box;
   min-height: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
-view, text, button, input, textarea, image {
+view,
+text,
+button,
+input,
+textarea,
+image {
   box-sizing: border-box;
 }
 
 .page {
   min-height: 100vh;
-  padding: 24rpx 28rpx 48rpx;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(247, 232, 168, 0.55), transparent 42%),
-    radial-gradient(circle at 88% 0%, rgba(243, 213, 200, 0.7), transparent 40%),
-    linear-gradient(180deg, #faf7f2 0%, #f6efe8 100%);
+  padding: 48rpx 36rpx calc(112rpx + env(safe-area-inset-bottom));
+  background: var(--paper);
 }
 
+/* ---------- Typography ---------- */
+
 .brand-title {
-  font-size: 48rpx;
-  font-weight: 700;
-  color: var(--crimson);
-  letter-spacing: 4rpx;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 68rpx;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 6rpx;
 }
 
 .brand-sub {
+  margin-top: 14rpx;
   color: var(--muted);
   font-size: 24rpx;
-  margin-top: 8rpx;
+  line-height: 1.7;
+  letter-spacing: 1rpx;
 }
 
-.card {
-  background: var(--card);
-  border: 2rpx solid var(--line);
-  border-radius: 20rpx;
-  padding: 28rpx;
-  box-shadow: 0 8rpx 0 rgba(139, 30, 45, 0.04);
-  position: relative;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  top: -2rpx;
-  left: 28rpx;
-  width: 56rpx;
-  height: 14rpx;
-  background: var(--yellow);
-  border-radius: 0 0 8rpx 8rpx;
-  opacity: 0.9;
-}
-
-.section-title {
-  font-size: 30rpx;
-  font-weight: 650;
+.page-title {
+  margin: 0;
   color: var(--ink);
-  margin-bottom: 16rpx;
+  font-family: var(--serif);
+  font-size: 52rpx;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 2rpx;
+}
+
+.page-sub {
+  margin-top: 12rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  color: var(--faint);
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 4rpx;
 }
 
 .muted {
   color: var(--muted);
   font-size: 24rpx;
+  line-height: 1.65;
 }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 22rpx;
+  color: var(--ink-2);
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 2rpx;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1rpx;
+  background: var(--line);
+}
+
+/* ---------- Sections ---------- */
+
+.card {
+  position: relative;
+  margin: 0;
+  padding: 34rpx 0 12rpx;
+  border: 0;
+  border-top: 1rpx solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card::before {
+  display: none;
+}
+
+.page > .card:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- Buttons ---------- */
 
 .btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 88rpx;
-  border-radius: 999rpx;
-  font-size: 30rpx;
-  font-weight: 600;
-  border: none;
-  padding: 0 40rpx;
+  width: 100%;
+  height: 92rpx;
+  margin: 0;
+  padding: 0 36rpx;
+  border: 0;
+  border-radius: 6rpx;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 2rpx;
+  box-shadow: none;
 }
 
 .btn::after {
   border: none;
 }
 
+.btn:active {
+  opacity: 0.76;
+}
+
+.btn[disabled] {
+  opacity: 0.4;
+}
+
 .btn-primary {
-  background: var(--crimson);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .btn-primary[disabled] {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 .btn-ghost {
+  border: 1rpx solid var(--line-strong);
   background: transparent;
-  color: var(--crimson);
-  border: 2rpx solid var(--crimson);
-}
-
-.btn-soft {
-  background: var(--pink);
-  color: var(--crimson);
-}
-
-.btn-yellow {
-  background: var(--yellow);
   color: var(--ink);
 }
 
+.btn-text {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 24rpx;
+  letter-spacing: 0;
+}
+
+.btn-plain {
+  border: 1rpx solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ---------- Forms ---------- */
+
 .field {
-  background: #fff;
-  border: 2rpx solid var(--line);
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 20rpx;
+  margin: 0;
+  padding: 18rpx 0 22rpx;
+  border: 0;
+  border-bottom: 1rpx solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .field-label {
-  font-size: 22rpx;
-  color: var(--muted);
   margin-bottom: 8rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.4;
+  letter-spacing: 2rpx;
 }
 
 .field-input {
   width: 100%;
-  font-size: 28rpx;
+  min-height: 48rpx;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  min-height: 40rpx;
+  font-size: 30rpx;
+  line-height: 1.5;
 }
+
+/* ---------- Chips / tags ---------- */
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 14rpx;
 }
 
 .chip {
-  padding: 10rpx 20rpx;
-  border-radius: 999rpx;
-  background: #fff;
-  border: 2rpx dashed var(--line);
-  color: var(--muted);
+  padding: 12rpx 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 4rpx;
+  background: transparent;
+  color: var(--ink-2);
   font-size: 24rpx;
+  line-height: 1.2;
+  letter-spacing: 0.5rpx;
 }
 
 .chip.active {
-  background: var(--yellow);
-  border-style: solid;
-  border-color: #e6d28a;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.chip.pink.active {
-  background: var(--pink);
-  border-color: #e8c0b0;
-  color: var(--crimson);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 2rpx;
+  background: transparent;
+  color: var(--muted);
   font-size: 20rpx;
-  background: var(--pink);
-  color: var(--crimson);
+  line-height: 1.5;
+  letter-spacing: 1rpx;
 }
 
 .tag.yellow {
-  background: var(--yellow);
-  color: var(--ink);
+  border-color: rgba(139, 47, 34, 0.28);
+  color: var(--accent);
 }
 
-.tag.ok {
-  background: #d9efe4;
+.tag.ok,
+.tag.approved {
+  border-color: rgba(53, 91, 72, 0.3);
   color: var(--ok);
 }
 
 .tag.reject,
 .tag.rejected {
-  background: #f4d7d7;
-  color: var(--reject);
-}
-
-.tag.approved {
-  background: #d9efe4;
-  color: var(--ok);
+  border-color: rgba(139, 47, 34, 0.3);
+  color: var(--danger);
 }
 
 .tag.abstain {
-  background: #efe8c9;
-  color: var(--abstain);
+  border-color: rgba(136, 103, 58, 0.3);
+  color: var(--warn);
 }
 
 .tag.pending {
-  background: #eee;
-  color: #666;
+  color: var(--muted);
+}
+
+/* ---------- Utilities ---------- */
+
+.link {
+  color: var(--ink);
+  font-size: 24rpx;
+  border-bottom: 1rpx solid var(--line-strong);
+  padding-bottom: 2rpx;
 }
 
 .safe-bottom {
@@ -216,6 +312,20 @@ view, text, button, input, textarea, image {
 }
 
 .empty-wrap {
-  padding: 80rpx 40rpx;
+  padding: 140rpx 32rpx 120rpx;
+  color: var(--muted);
   text-align: center;
+}
+
+.empty-title {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 34rpx;
+  letter-spacing: 2rpx;
+}
+
+.empty-sub {
+  margin-top: 14rpx;
+  color: var(--muted);
+  font-size: 24rpx;
 }

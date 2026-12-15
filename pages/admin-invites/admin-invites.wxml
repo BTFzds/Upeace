@@ -1,8 +1,8 @@
 <view class="page">
-  <button class="btn btn-primary" bindtap="create">生成新邀请码</button>
-  <view class="muted" style="margin:16rpx 0 24rpx;">不同邀请码进入同一朋友圈；分享给朋友注册时填写。</view>
+  <button class="btn btn-primary" bindtap="create">生成邀请码</button>
+  <view class="muted invite-note">分享给朋友，注册时填写即可进入当前圈子。</view>
 
-  <view class="card item" wx:for="{{list}}" wx:key="id">
+  <view class="item" wx:for="{{list}}" wx:key="id">
     <view class="code">{{item.code}}</view>
     <view class="muted">已使用 {{item.usedCount}} 次 · {{item.active?'有效':'已停用'}} · {{item.timeText}}</view>
     <view class="ops">

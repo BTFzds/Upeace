@@ -14,16 +14,16 @@
     "pages/admin-tickets/admin-tickets"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FAF7F2",
+    "navigationBarBackgroundColor": "#F4F1EA",
     "navigationBarTitleText": "友批事",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FAF7F2",
+    "backgroundColor": "#F4F1EA",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#9A7B6F",
-    "selectedColor": "#8B1E2D",
-    "backgroundColor": "#FAF7F2",
+    "color": "#837C71",
+    "selectedColor": "#8B2F22",
+    "backgroundColor": "#F4F1EA",
     "borderStyle": "white",
     "list": [
       {

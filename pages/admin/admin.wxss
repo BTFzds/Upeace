@@ -1,9 +1,28 @@
+.menu {
+  margin-top: 28rpx;
+}
+
 .menu-item {
-  padding: 32rpx 8rpx;
-  border-bottom: 1rpx dashed #ebd6cb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  color: var(--ink-2);
   font-size: 28rpx;
+  letter-spacing: 1rpx;
 }
 
 .menu-item:last-child {
   border-bottom: none;
+}
+
+.menu-item:active {
+  opacity: 0.65;
+}
+
+.menu-arrow {
+  color: var(--faint);
+  font-size: 34rpx;
+  line-height: 1;
 }

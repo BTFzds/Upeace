@@ -1,28 +1,30 @@
-<view class="page">
-  <view class="brand-title" style="font-size:40rpx;">
-    {{mode==='admin' ? '创建朋友圈' : mode==='join' ? '加入朋友圈' : '邀请码注册'}}
+<view class="page register-page">
+  <view class="page-title">
+    {{mode==='admin' ? '创建圈子' : mode==='join' ? '加入圈子' : '邀请码注册'}}
   </view>
-  <view class="brand-sub" style="margin-bottom:28rpx;">
-    {{mode==='admin' ? '注册管理员账号，生成邀请码把朋友拉进来' : '填写资料，用邀请码进入对应朋友圈'}}
+  <view class="page-sub">
+    {{mode==='admin' ? '先建一个只属于朋友的小圈子，再把邀请码发出去。' : '填写资料，用朋友给的邀请码进入。'}}
   </view>
 
   <view class="card">
-    <view class="avatar-block">
+    <view class="avatar-panel">
       <view class="avatar-wrap" bindtap="chooseAvatar">
         <image wx:if="{{avatar}}" class="avatar" src="{{avatar}}" mode="aspectFill" />
         <view wx:else class="avatar placeholder">{{emoji}}</view>
       </view>
-      <view class="muted">点头像上传照片 · 也可选 emoji</view>
-    </view>
-
-    <view class="chip-row" style="margin-bottom:20rpx;">
-      <view
-        class="chip {{emoji===item?'active pink':''}}"
-        wx:for="{{emojiList}}"
-        wx:key="*this"
-        data-emoji="{{item}}"
-        bindtap="pickEmoji"
-      >{{item}}</view>
+      <view class="avatar-copy">
+        <view class="field-label">头像</view>
+        <view class="muted">点击上传照片，或选择一个 emoji</view>
+        <view class="emoji-row">
+          <view
+            class="emoji-option {{emoji===item?'active':''}}"
+            wx:for="{{emojiList}}"
+            wx:key="*this"
+            data-emoji="{{item}}"
+            bindtap="pickEmoji"
+          >{{item}}</view>
+        </view>
+      </view>
     </view>
 
     <view class="field">
@@ -42,13 +44,13 @@
     </block>
 
     <view class="field" wx:if="{{mode==='admin'}}">
-      <view class="field-label">朋友圈名称</view>
+      <view class="field-label">圈子名称</view>
       <input class="field-input" placeholder="例如：周末决策部" value="{{circleName}}" bindinput="onCircle" />
     </view>
 
     <view class="field" wx:if="{{mode==='invite' || mode==='join'}}">
       <view class="field-label">邀请码</view>
-      <input class="field-input" placeholder="6位邀请码" value="{{inviteCode}}" bindinput="onInvite" />
+      <input class="field-input" placeholder="6 位邀请码" value="{{inviteCode}}" bindinput="onInvite" />
     </view>
 
     <button class="btn btn-primary" bindtap="submit">{{mode==='admin'?'创建并进入':'完成'}}</button>

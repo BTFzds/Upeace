@@ -8,9 +8,9 @@ from docx.oxml.ns import qn
 
 OUT = Path(__file__).resolve().parent / "友批事-合伙人介绍.docx"
 LOGO = Path(__file__).resolve().parents[1] / "images" / "logo.jpg"
-CRIMSON = RGBColor(0x8B, 0x1E, 0x2D)
-INK = RGBColor(0x3D, 0x2A, 0x26)
-MUTED = RGBColor(0x6B, 0x55, 0x4C)
+CRIMSON = RGBColor(0x8B, 0x2F, 0x22)
+INK = RGBColor(0x1E, 0x1C, 0x19)
+MUTED = RGBColor(0x83, 0x7C, 0x71)
 
 
 def set_run_font(run, size=11, bold=False, color=INK, name="微软雅黑"):
@@ -29,7 +29,7 @@ def add_heading(doc, text, level=1):
     p.paragraph_format.space_before = Pt(16 if level == 1 else 10)
     p.paragraph_format.space_after = Pt(6)
     run = p.add_run(text)
-    set_run_font(run, size=16 if level == 1 else 13, bold=True, color=CRIMSON)
+    set_run_font(run, size=16 if level == 1 else 13, bold=True, color=CRIMSON, name="宋体")
     return p
 
 
@@ -93,7 +93,7 @@ def main():
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title.paragraph_format.space_before = Pt(8)
     r = title.add_run("友批事")
-    set_run_font(r, size=28, bold=True, color=CRIMSON)
+    set_run_font(r, size=28, bold=True, color=CRIMSON, name="宋体")
 
     sub = doc.add_paragraph()
     sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -111,7 +111,7 @@ def main():
         doc,
         "把公司里「审批工单」那套玩法，搬到朋友圈子：买不买、今天吃什么、聚会、旅游、喝酒……"
         "发起人发单，指定朋友表态（通过 / 驳回 / 弃权），可选围观评论，最后由发起人关单办结。"
-        "产品形态是微信小程序，气质偏手账便签 + 综艺贴纸感，不做成严肃企业软件。",
+        "产品形态是微信小程序，视觉走暖白纸张、墨色文字、少量朱砂红、宋体标题和细线分隔的极简编辑风，不做成严肃企业软件。",
     )
 
     # 2
@@ -159,7 +159,7 @@ def main():
             ["结单", "发起人关单；截止仅提醒；未表态→弃权", "已做演示"],
             ["管理", "朋友增减、类型增减、邀请码、删单、全历史、重置密码", "已做演示"],
             ["通知", "站内铃铛；微信提醒列为上线后", "铃铛已做"],
-            ["视觉", "米粉/淡黄/米白/深红；手账便签；参考《现在就出发》花字贴纸感", "基础主题已做"],
+            ["视觉", "暖白 / 墨色 / 朱砂红；宋体标题；细线分隔；朱砂印章「批」", "基础主题已做"],
         ],
     )
 
@@ -168,18 +168,18 @@ def main():
     add_bullet(doc, "微信原生小程序工程（可导入微信开发者工具）。", "代码：")
     add_bullet(doc, "本地 Storage 演示数据层（同模拟器多账号可完整体验流转）。", "数据：")
     add_bullet(doc, "本目录 demo/index.html —— 浏览器可点的产品 Demo，不装开发者工具也能看懂。", "Demo：")
-    add_bullet(doc, "上线需：真实 AppID、云开发/后端、openid、图片云存储、密码加盐、微信服务通知。", "未完成：")
+    add_bullet(doc, "微信云开发/后端、真实 openid、图片云存储、密码加盐、微信服务通知。", "未完成：")
     add_body(
         doc,
         "给合伙人 AI 的提示：仓库根目录即小程序项目；业务逻辑集中在 utils/store.js；"
-        "页面在 pages/；品牌色与全局样式在 app.wxss。可先读 README.md 再读 store.js。",
+        "页面在 pages/；品牌色与全局样式在 app.wxss，视觉规范在 docs/Palord-设计系统.md。可先读 README.md 再读 store.js。",
     )
 
     # 7
     add_heading(doc, "七、商业与合作可讨论点（开放）")
     add_bullet(doc, "先做熟人工具（免费）还是未来会员/圈子增值？")
     add_bullet(doc, "是否扩展到「情侣决策」「家庭采购」「社团活动」等垂直模板？")
-    add_bullet(doc, "品牌与内容：综艺感包装是否作为传播抓手？")
+    add_bullet(doc, "品牌与内容：极简编辑风是否作为传播抓手？")
     add_bullet(doc, "分工建议：产品/运营看 Demo 与本文；技术看小程序与上线清单。")
 
     # 8

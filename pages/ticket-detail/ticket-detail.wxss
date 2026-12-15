@@ -1,44 +1,102 @@
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+}
+
+.meta-type {
+  color: var(--muted);
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.meta-state {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.meta-state.open {
+  color: var(--accent);
+}
+
+.meta-state.open::before {
+  content: "";
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .detail-title {
-  font-size: 40rpx;
-  font-weight: 700;
-  color: #3d2a26;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 52rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 1rpx;
+}
+
+.detail-byline {
+  margin-top: 14rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+  letter-spacing: 0.5rpx;
 }
 
 .summary {
-  background: #faf7f2;
-  border-left: 6rpx solid #f7e8a8;
-  padding: 16rpx 20rpx;
-  margin-bottom: 16rpx;
-  border-radius: 0 12rpx 12rpx 0;
+  margin-top: 28rpx;
+  padding-left: 24rpx;
+  border-left: 2rpx solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 28rpx;
+  line-height: 1.75;
   white-space: pre-wrap;
+}
+
+.detail-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  margin-top: 24rpx;
 }
 
 .img-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
-  margin-top: 16rpx;
+  gap: 18rpx;
+  margin-top: 30rpx;
 }
 
 .img-row image {
-  width: 200rpx;
-  height: 200rpx;
-  border-radius: 14rpx;
-  border: 2rpx solid #ebd6cb;
+  width: calc((100% - 18rpx) / 2);
+  height: 360rpx;
+  border-radius: 4rpx;
+  border: 1rpx solid var(--line);
 }
 
 .person {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 14rpx 0;
-  border-bottom: 1rpx dashed #ebd6cb;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.person:last-of-type {
+  border-bottom: none;
 }
 
 .person .left {
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  gap: 16rpx;
+  font-size: 27rpx;
 }
 
 .person .right {
@@ -46,26 +104,15 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 6rpx;
-  max-width: 60%;
-}
-
-.decision-note {
-  font-size: 22rpx;
-  color: #6b554c;
-  text-align: right;
-  line-height: 1.4;
-}
-
-.decision-time {
-  font-size: 20rpx;
-  color: #b39a8f;
+  max-width: 58%;
 }
 
 .av {
-  width: 56rpx;
-  height: 56rpx;
+  width: 58rpx;
+  height: 58rpx;
   border-radius: 50%;
-  background: #f3d5c8;
+  border: 1rpx solid var(--line);
+  background: #eae3d8;
 }
 
 .av.emoji {
@@ -75,54 +122,88 @@
   font-size: 28rpx;
 }
 
+.decision-note {
+  color: var(--ink-2);
+  font-size: 23rpx;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.decision-time {
+  color: var(--faint);
+  font-size: 20rpx;
+}
+
+.watchers {
+  margin-top: 20rpx;
+}
+
 .decide-row {
   display: flex;
-  gap: 12rpx;
+  gap: 14rpx;
+  margin-top: 28rpx;
 }
 
 .decide-row .btn {
   flex: 1;
-  height: 76rpx;
+  width: auto;
+  height: 80rpx;
+  padding: 0 12rpx;
   font-size: 26rpx;
-  padding: 0;
 }
 
 .cmt {
-  padding: 14rpx 0;
-  border-bottom: 1rpx dashed #ebd6cb;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.cmt:last-of-type {
+  border-bottom: none;
 }
 
 .cmt-h {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
   font-size: 22rpx;
-  color: #9a7b6f;
-  margin-bottom: 6rpx;
+  line-height: 1.5;
+}
+
+.cmt-body {
+  margin-top: 8rpx;
+  color: var(--ink-2);
+  font-size: 27rpx;
+  line-height: 1.7;
 }
 
 .cmt-box {
   display: flex;
-  gap: 12rpx;
-  margin-top: 16rpx;
   align-items: center;
+  gap: 22rpx;
+  margin-top: 24rpx;
+  padding: 6rpx 0 4rpx;
+  border-top: 1rpx solid var(--line);
 }
 
 .cmt-box .field-input {
   flex: 1;
-  background: #fff;
-  border: 2rpx solid #ebd6cb;
-  border-radius: 12rpx;
-  padding: 16rpx;
+  min-width: 0;
 }
 
 .btn.mini {
+  flex-shrink: 0;
+  width: auto;
   height: 72rpx;
   padding: 0 28rpx;
-  font-size: 26rpx;
-  flex-shrink: 0;
+  font-size: 24rpx;
 }
 
 .actions {
-  margin-top: 28rpx;
+  margin-top: 36rpx;
+}
+
+.action-note {
+  margin-bottom: 16rpx;
+  text-align: center;
 }
