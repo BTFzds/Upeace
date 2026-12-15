@@ -1,0 +1,30 @@
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.link {
+  color: #8b1e2d;
+  font-size: 24rpx;
+}
+
+.ntf {
+  margin-bottom: 16rpx;
+}
+
+.ntf.unread {
+  border-color: #8b1e2d;
+  background: #fff8f4;
+}
+
+.ntf-title {
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.ntf-body {
+  color: #3d2a26;
+  margin-bottom: 8rpx;
+  font-size: 26rpx;
+}

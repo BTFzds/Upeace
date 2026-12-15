@@ -1,0 +1,23 @@
+.item {
+  margin-bottom: 16rpx;
+}
+
+.code {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 6rpx;
+  color: #8b1e2d;
+  margin-bottom: 8rpx;
+}
+
+.ops {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 12rpx;
+  color: #8b1e2d;
+  font-size: 24rpx;
+}
+
+.danger {
+  color: #b00020;
+}

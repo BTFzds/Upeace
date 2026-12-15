@@ -1,0 +1,215 @@
+/** 友批事全局主题：米粉 / 淡黄 / 米白 / 深红 + 手账便签风 **/
+page {
+  --pink: #f3d5c8;
+  --yellow: #f7e8a8;
+  --cream: #faf7f2;
+  --crimson: #8b1e2d;
+  --ink: #3d2a26;
+  --muted: #9a7b6f;
+  --line: #ebd6cb;
+  --card: #fffdf9;
+  --ok: #2f6b4f;
+  --reject: #8b1e2d;
+  --abstain: #8a7a4a;
+
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+view, text, button, input, textarea, image {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 48rpx;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(247, 232, 168, 0.55), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(243, 213, 200, 0.7), transparent 40%),
+    linear-gradient(180deg, #faf7f2 0%, #f6efe8 100%);
+}
+
+.brand-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--crimson);
+  letter-spacing: 4rpx;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.card {
+  background: var(--card);
+  border: 2rpx solid var(--line);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 0 rgba(139, 30, 45, 0.04);
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -2rpx;
+  left: 28rpx;
+  width: 56rpx;
+  height: 14rpx;
+  background: var(--yellow);
+  border-radius: 0 0 8rpx 8rpx;
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  padding: 0 40rpx;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.btn-primary[disabled] {
+  opacity: 0.45;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--crimson);
+  border: 2rpx solid var(--crimson);
+}
+
+.btn-soft {
+  background: var(--pink);
+  color: var(--crimson);
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.field {
+  background: #fff;
+  border: 2rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.field-label {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-bottom: 8rpx;
+}
+
+.field-input {
+  width: 100%;
+  font-size: 28rpx;
+  color: var(--ink);
+  min-height: 40rpx;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.chip {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 2rpx dashed var(--line);
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.chip.active {
+  background: var(--yellow);
+  border-style: solid;
+  border-color: #e6d28a;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chip.pink.active {
+  background: var(--pink);
+  border-color: #e8c0b0;
+  color: var(--crimson);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  background: var(--pink);
+  color: var(--crimson);
+}
+
+.tag.yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.tag.ok {
+  background: #d9efe4;
+  color: var(--ok);
+}
+
+.tag.reject {
+  background: #f4d7d7;
+  color: var(--reject);
+}
+
+.tag.abstain {
+  background: #efe8c9;
+  color: var(--abstain);
+}
+
+.tag.pending {
+  background: #eee;
+  color: #666;
+}
+
+.safe-bottom {
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.empty-wrap {
+  padding: 80rpx 40rpx;
+  text-align: center;
+}

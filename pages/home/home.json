@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "友批事",
+  "usingComponents": {
+    "ticket-card": "/components/ticket-card/ticket-card"
+  }
+}

@@ -1,0 +1,9 @@
+.menu-item {
+  padding: 32rpx 8rpx;
+  border-bottom: 1rpx dashed #ebd6cb;
+  font-size: 28rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}

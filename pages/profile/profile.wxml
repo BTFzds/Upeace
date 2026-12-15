@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="card profile-card">
+    <view class="row">
+      <image wx:if="{{user.avatar}}" class="av" src="{{user.avatar}}" mode="aspectFill" bindtap="changeAvatar" />
+      <view wx:else class="av emoji" bindtap="changeAvatar">{{user.emoji || '🙂'}}</view>
+      <view class="info">
+        <view class="name">{{user.emoji}} {{user.nickname}}</view>
+        <view class="muted">{{user.phone || '未绑定手机号'}}</view>
+        <view class="muted">{{circleName}}</view>
+      </view>
+    </view>
+    <view class="chip-row" style="margin-top:20rpx;">
+      <view class="chip" bindtap="editNick">改昵称</view>
+      <view class="chip" bindtap="changeAvatar">换头像</view>
+      <view class="chip" bindtap="bindPhone" wx:if="{{!user.phone}}">绑定手机号密码</view>
+    </view>
+  </view>
+
+  <view class="card menu" style="margin-top:20rpx;">
+    <view class="menu-item" bindtap="goJoin">用邀请码加入其他圈子</view>
+    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goAdmin">管理后台</view>
+    <view class="menu-item danger" bindtap="logout">退出登录</view>
+  </view>
+
+  <view class="muted tip">本地演示版数据存在本机；上线请接微信云开发。</view>
+</view>

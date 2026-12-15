@@ -1,0 +1,51 @@
+.area {
+  min-height: 160rpx;
+  width: 100%;
+}
+
+.img-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.img-item {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+  border: 2rpx solid #ebd6cb;
+}
+
+.img-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.img-del {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44rpx;
+  height: 44rpx;
+  background: rgba(139, 30, 45, 0.85);
+  color: #fff;
+  text-align: center;
+  line-height: 44rpx;
+  border-radius: 0 0 0 12rpx;
+}
+
+.img-add {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  border: 2rpx dashed #e6d28a;
+  background: #f7e8a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3d2a26;
+  font-size: 24rpx;
+}

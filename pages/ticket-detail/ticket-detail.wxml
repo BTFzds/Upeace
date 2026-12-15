@@ -1,0 +1,74 @@
+<view class="page" wx:if="{{ticket}}">
+  <view class="card">
+    <view class="chip-row" style="margin-bottom:12rpx;">
+      <text class="tag">{{ticket.typeName}}</text>
+      <text class="tag {{ticket.status==='closed'?'abstain':'yellow'}}">
+        {{ticket.status==='closed'?'已办结':'进行中'}}
+      </text>
+    </view>
+    <view class="detail-title">{{ticket.title}}</view>
+    <view class="muted" style="margin:8rpx 0 16rpx;">
+      {{ticket.creator.emoji}} {{ticket.creator.nickname}} · {{createdText}}
+    </view>
+    <view class="summary" wx:if="{{ticket.summary}}">{{ticket.summary}}</view>
+    <view class="muted" wx:if="{{deadlineText}}">截止：{{deadlineText}}（到期仅提醒）</view>
+
+    <view class="img-row" wx:if="{{ticket.images.length}}">
+      <image
+        wx:for="{{ticket.images}}"
+        wx:key="*this"
+        src="{{item}}"
+        mode="aspectFill"
+        data-src="{{item}}"
+        bindtap="preview"
+      />
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx;">
+    <view class="section-title">审批进度</view>
+    <view class="person" wx:for="{{ticket.approvers}}" wx:key="id">
+      <view class="left">
+        <image wx:if="{{item.avatar}}" class="av" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="av emoji">{{item.emoji || '🙂'}}</view>
+        <text>{{item.nickname}}</text>
+      </view>
+      <text class="tag {{item.decision.status}}">{{statusMap[item.decision.status]}}</text>
+    </view>
+    <view class="muted" wx:if="{{ticket.spectatorMode==='selected'}}" style="margin-top:12rpx;">
+      围观：{{spectatorText}}
+    </view>
+    <view class="muted" wx:else style="margin-top:12rpx;">不可围观</view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx;" wx:if="{{canDecide}}">
+    <view class="section-title">你的表态</view>
+    <view class="field">
+      <input class="field-input" placeholder="可选附言" value="{{note}}" bindinput="onNote" />
+    </view>
+    <view class="decide-row">
+      <button class="btn btn-soft" data-status="approved" bindtap="decide">通过</button>
+      <button class="btn btn-ghost" data-status="rejected" bindtap="decide">驳回</button>
+      <button class="btn btn-yellow" data-status="abstain" bindtap="decide">弃权</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx;">
+    <view class="section-title">评论</view>
+    <block wx:if="{{ticket.comments.length}}">
+      <view class="cmt" wx:for="{{ticket.comments}}" wx:key="id">
+        <view class="cmt-h">{{item.user.emoji}} {{item.user.nickname}}</view>
+        <view>{{item.content}}</view>
+      </view>
+    </block>
+    <view wx:else class="muted">还没有评论</view>
+    <view class="cmt-box" wx:if="{{canComment}}">
+      <input class="field-input" placeholder="说点什么…" value="{{comment}}" bindinput="onComment" />
+      <button class="btn btn-primary mini" bindtap="sendComment">发送</button>
+    </view>
+  </view>
+
+  <view class="actions safe-bottom" wx:if="{{canClose}}">
+    <button class="btn btn-primary" bindtap="closeTicket">关单办结（未表态视为弃权）</button>
+  </view>
+</view>

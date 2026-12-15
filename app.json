@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/home/home",
+    "pages/ticket-create/ticket-create",
+    "pages/ticket-detail/ticket-detail",
+    "pages/notify/notify",
+    "pages/profile/profile",
+    "pages/admin/admin",
+    "pages/admin-friends/admin-friends",
+    "pages/admin-types/admin-types",
+    "pages/admin-invites/admin-invites",
+    "pages/admin-tickets/admin-tickets"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF7F2",
+    "navigationBarTitleText": "友批事",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF7F2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9A7B6F",
+    "selectedColor": "#8B1E2D",
+    "backgroundColor": "#FAF7F2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "工单",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/notify/notify",
+        "text": "消息",
+        "iconPath": "images/tab-bell.png",
+        "selectedIconPath": "images/tab-bell-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

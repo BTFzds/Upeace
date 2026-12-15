@@ -1,0 +1,45 @@
+.profile-card .row {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.av {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #f7e8a8;
+  background: #f3d5c8;
+}
+
+.av.emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #8b1e2d;
+}
+
+.menu-item {
+  padding: 28rpx 8rpx;
+  border-bottom: 1rpx dashed #ebd6cb;
+  font-size: 28rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item.danger {
+  color: #8b1e2d;
+}
+
+.tip {
+  margin-top: 28rpx;
+  text-align: center;
+}

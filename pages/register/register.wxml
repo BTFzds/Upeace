@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="brand-title" style="font-size:40rpx;">
+    {{mode==='admin' ? '创建朋友圈' : mode==='join' ? '加入朋友圈' : '邀请码注册'}}
+  </view>
+  <view class="brand-sub" style="margin-bottom:28rpx;">
+    {{mode==='admin' ? '注册管理员账号，生成邀请码把朋友拉进来' : '填写资料，用邀请码进入对应朋友圈'}}
+  </view>
+
+  <view class="card">
+    <view class="avatar-block">
+      <view class="avatar-wrap" bindtap="chooseAvatar">
+        <image wx:if="{{avatar}}" class="avatar" src="{{avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar placeholder">{{emoji}}</view>
+      </view>
+      <view class="muted">点头像上传照片 · 也可选 emoji</view>
+    </view>
+
+    <view class="chip-row" style="margin-bottom:20rpx;">
+      <view
+        class="chip {{emoji===item?'active pink':''}}"
+        wx:for="{{emojiList}}"
+        wx:key="*this"
+        data-emoji="{{item}}"
+        bindtap="pickEmoji"
+      >{{item}}</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">昵称</view>
+      <input class="field-input" placeholder="怎么称呼你" value="{{nickname}}" bindinput="onNick" />
+    </view>
+
+    <block wx:if="{{mode!=='join' || !hasUser}}">
+      <view class="field">
+        <view class="field-label">手机号（备用登录）</view>
+        <input class="field-input" type="number" maxlength="11" placeholder="11位手机号" value="{{phone}}" bindinput="onPhone" />
+      </view>
+      <view class="field">
+        <view class="field-label">密码</view>
+        <input class="field-input" password placeholder="设置密码" value="{{password}}" bindinput="onPassword" />
+      </view>
+    </block>
+
+    <view class="field" wx:if="{{mode==='admin'}}">
+      <view class="field-label">朋友圈名称</view>
+      <input class="field-input" placeholder="例如：周末决策部" value="{{circleName}}" bindinput="onCircle" />
+    </view>
+
+    <view class="field" wx:if="{{mode==='invite' || mode==='join'}}">
+      <view class="field-label">邀请码</view>
+      <input class="field-input" placeholder="6位邀请码" value="{{inviteCode}}" bindinput="onInvite" />
+    </view>
+
+    <button class="btn btn-primary" bindtap="submit">{{mode==='admin'?'创建并进入':'完成'}}</button>
+  </view>
+</view>

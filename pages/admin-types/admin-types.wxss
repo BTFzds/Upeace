@@ -1,0 +1,15 @@
+.item {
+  margin-bottom: 12rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.danger {
+  color: #8b1e2d;
+  font-size: 24rpx;
+}

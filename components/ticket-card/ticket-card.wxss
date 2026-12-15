@@ -1,0 +1,77 @@
+.tcard {
+  background: #fffdf9;
+  border: 2rpx solid #ebd6cb;
+  border-radius: 20rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 0 rgba(139, 30, 45, 0.04);
+}
+
+.tcard-top {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.tcard-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3d2a26;
+  margin-bottom: 8rpx;
+}
+
+.tcard-summary {
+  font-size: 24rpx;
+  color: #9a7b6f;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.tcard-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #3d2a26;
+  margin-bottom: 10rpx;
+}
+
+.muted {
+  color: #9a7b6f;
+}
+
+.tcard-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.mini-tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #eee;
+  color: #666;
+}
+
+.mini-tag.approved {
+  background: #d9efe4;
+  color: #2f6b4f;
+}
+
+.mini-tag.rejected {
+  background: #f4d7d7;
+  color: #8b1e2d;
+}
+
+.mini-tag.abstain {
+  background: #efe8c9;
+  color: #8a7a4a;
+}
+
+.mini-tag.pending {
+  background: #f3d5c8;
+  color: #8b1e2d;
+}
