@@ -84,6 +84,9 @@ function userCircles(db, userId) {
 }
 
 function notify(db, userId, payload) {
+  const circleId = payload && payload.circleId
+  // 通知必须归属某个圈子，且只发给当前圈子成员。
+  if (!circleId || !getMembership(db, userId, circleId)) return
   db.notifications.unshift({
     id: uid('ntf'),
     userId,
@@ -91,6 +94,16 @@ function notify(db, userId, payload) {
     createdAt: now(),
     ...payload
   })
+}
+
+function getMockOpenid() {
+  // 演示：用本地 openid 模拟微信登录；真实环境用 wx.login + 云函数换 openid。
+  let openid = wx.getStorageSync('youpishi_mock_openid')
+  if (!openid) {
+    openid = uid('wx')
+    wx.setStorageSync('youpishi_mock_openid', openid)
+  }
+  return openid
 }
 
 function seedTypes(db, circleId) {
@@ -199,14 +212,11 @@ function loginWithPassword({ phone, password }) {
 }
 
 function loginWithWechat({ nickname, avatar, emoji }) {
-  // 演示：用本地 openid 模拟微信登录；真实环境用 wx.login + 云函数换 openid
-  let openid = wx.getStorageSync('youpishi_mock_openid')
-  if (!openid) {
-    openid = uid('wx')
-    wx.setStorageSync('youpishi_mock_openid', openid)
-  }
+  // 演示：用本地 openid 模拟微信登录；真实环境用 wx.login + 云函数换 openid。
+  const openid = getMockOpenid()
   const db = readDb()
   let user = db.users.find((u) => u.openid === openid)
+  let createdNow = false
   if (!user) {
     user = {
       id: uid('user'),
@@ -218,6 +228,7 @@ function loginWithWechat({ nickname, avatar, emoji }) {
       openid,
       createdAt: now()
     }
+    createdNow = true
     db.users.push(user)
     writeDb(db)
   } else if (nickname || avatar) {
@@ -228,7 +239,26 @@ function loginWithWechat({ nickname, avatar, emoji }) {
   }
   const circles = userCircles(db, user.id)
   setSession({ userId: user.id, circleId: circles[0] ? circles[0].id : '' })
-  return { user, circles, needJoinCircle: circles.length === 0 }
+  return { user, circles, needJoinCircle: circles.length === 0, createdNow }
+}
+
+/**
+ * 把当前登录账号绑定到演示用的微信身份。
+ * 如果该微信身份已经对应另一个账号，先明确报错，避免静默产生两个账号。
+ */
+function bindWechat() {
+  const user = requireUser()
+  const db = readDb()
+  const openid = getMockOpenid()
+  const existing = db.users.find((item) => item.openid === openid && item.id !== user.id)
+  if (existing) throw new Error('当前微信已绑定其他账号，不能重复绑定')
+  const me = db.users.find((item) => item.id === user.id)
+  if (!me) throw new Error('用户不存在')
+  if (me.openid && me.openid !== openid) throw new Error('当前账号已绑定其他微信身份')
+  if (me.openid === openid) return me
+  me.openid = openid
+  writeDb(db)
+  return me
 }
 
 function bindPhonePassword({ phone, password }) {
@@ -253,9 +283,10 @@ function resetPasswordByAdmin({ targetUserId, newPassword }) {
   if (!target) throw new Error('用户不存在')
   const mem = getMembership(db, target.id, session.circleId)
   if (!mem) throw new Error('该用户不在本圈子')
+  if (!target.phone) throw new Error('该用户尚未绑定手机号')
   target.passwordHash = hashPassword(newPassword)
-  writeDb(db)
   notify(db, target.id, {
+    circleId: session.circleId,
     type: 'system',
     title: '密码已重置',
     body: '管理员已重置你的登录密码，请使用新密码登录。'
@@ -333,7 +364,7 @@ function getActiveCircle() {
 }
 
 function listFriends() {
-  const { circle } = getActiveCircle()
+  const { user, circle } = getActiveCircle()
   if (!circle) return []
   const db = readDb()
   const mems = db.memberships.filter((m) => m.circleId === circle.id)
@@ -343,6 +374,8 @@ function listFriends() {
       ...u,
       role: m.role,
       joinedAt: m.joinedAt,
+      isOwner: circle.ownerId === m.userId,
+      isSelf: user.id === m.userId,
       passwordSet: !!(u && u.passwordHash)
     }
   })
@@ -356,6 +389,14 @@ function removeFriend(userId) {
   const circle = db.circles.find((c) => c.id === session.circleId)
   if (circle && circle.ownerId === userId) throw new Error('不能移除圈子创建人')
   if (userId === admin.id) throw new Error('不能移除自己')
+  const targetMem = getMembership(db, userId, session.circleId)
+  if (!targetMem) throw new Error('该用户不在本圈子')
+  if (targetMem.role === 'admin') {
+    const adminCount = db.memberships.filter(
+      (m) => m.circleId === session.circleId && m.role === 'admin'
+    ).length
+    if (adminCount <= 1) throw new Error('圈子至少需要保留一位管理员')
+  }
   db.memberships = db.memberships.filter(
     (m) => !(m.userId === userId && m.circleId === session.circleId)
   )
@@ -367,9 +408,18 @@ function setFriendRole(userId, role) {
   const session = getSession()
   const db = readDb()
   if (!isAdmin(db, admin.id, session.circleId)) throw new Error('无管理员权限')
+  const circle = db.circles.find((c) => c.id === session.circleId)
+  if (circle && circle.ownerId === userId) throw new Error('圈子创建人不能变更角色')
   const mem = getMembership(db, userId, session.circleId)
   if (!mem) throw new Error('用户不在本圈子')
-  mem.role = role === 'admin' ? 'admin' : 'member'
+  const nextRole = role === 'admin' ? 'admin' : 'member'
+  if (mem.role === 'admin' && nextRole === 'member') {
+    const adminCount = db.memberships.filter(
+      (m) => m.circleId === session.circleId && m.role === 'admin'
+    ).length
+    if (adminCount <= 1) throw new Error('圈子至少需要保留一位管理员')
+  }
+  mem.role = nextRole
   writeDb(db)
 }
 
@@ -397,6 +447,7 @@ function addType(name) {
   if (!name || !name.trim()) throw new Error('请输入类型名称')
   const db = readDb()
   const types = db.types.filter((t) => t.circleId === circle.id)
+  if (types.some((t) => t.name === name.trim())) throw new Error('该类型已存在')
   db.types.push({
     id: uid('type'),
     circleId: circle.id,
@@ -407,14 +458,22 @@ function addType(name) {
   writeDb(db)
 }
 
-function removeType(typeId) {
+function setTypeActive(typeId, active) {
   const { circle, isAdmin: admin } = getActiveCircle()
   if (!admin) throw new Error('无管理员权限')
   const db = readDb()
   const t = db.types.find((x) => x.id === typeId && x.circleId === circle.id)
   if (!t) throw new Error('类型不存在')
-  t.active = false
+  t.active = !!active
   writeDb(db)
+}
+
+function removeType(typeId) {
+  setTypeActive(typeId, false)
+}
+
+function enableType(typeId) {
+  setTypeActive(typeId, true)
 }
 
 function createInvite() {
@@ -469,14 +528,40 @@ function createTicket(payload) {
     deadline = null
   } = payload
   if (!title || !title.trim()) throw new Error('请填写标题')
-  if (!approverIds.length) throw new Error('请至少指定一位审批人')
-  if (spectatorMode === 'selected' && !spectatorIds.length) {
-    throw new Error('请选择可围观的朋友')
+  const db = readDb()
+  const memberIds = new Set(
+    db.memberships.filter((m) => m.circleId === circle.id).map((m) => m.userId)
+  )
+  const normalizedApproverIds = [...new Set(approverIds)]
+  if (normalizedApproverIds.length !== approverIds.length) throw new Error('审批人不能重复')
+  if (!normalizedApproverIds.length) throw new Error('请至少指定一位审批人')
+  if (normalizedApproverIds.includes(user.id)) throw new Error('不能指定自己为审批人')
+  if (normalizedApproverIds.some((id) => !memberIds.has(id))) {
+    throw new Error('审批人必须是本圈子成员')
   }
 
-  const db = readDb()
+  const normalizedSpectatorIds = spectatorMode === 'selected' ? [...new Set(spectatorIds)] : []
+  if (spectatorMode === 'selected') {
+    if (normalizedSpectatorIds.length !== spectatorIds.length) throw new Error('围观人不能重复')
+    if (!normalizedSpectatorIds.length) throw new Error('请选择可围观的朋友')
+    if (normalizedSpectatorIds.includes(user.id)) throw new Error('不需要把自己设为围观人')
+    if (normalizedSpectatorIds.some((id) => !memberIds.has(id))) {
+      throw new Error('围观人必须是本圈子成员')
+    }
+    if (normalizedSpectatorIds.some((id) => normalizedApproverIds.includes(id))) {
+      throw new Error('同一位朋友不能同时担任审批人和围观人')
+    }
+  }
+
+  if (typeId && !db.types.some((t) => t.id === typeId && t.circleId === circle.id && t.active)) {
+    throw new Error('事项类型不存在或已停用')
+  }
+  if (deadline != null && (!Number.isFinite(deadline) || deadline <= Date.now())) {
+    throw new Error('截止时间需晚于当前时间')
+  }
+
   const decisions = {}
-  approverIds.forEach((id) => {
+  normalizedApproverIds.forEach((id) => {
     decisions[id] = { status: 'pending', at: null, note: '' }
   })
 
@@ -488,10 +573,10 @@ function createTicket(payload) {
     typeId,
     images: images.slice(0, 9),
     creatorId: user.id,
-    approverIds: [...approverIds],
+    approverIds: [...normalizedApproverIds],
     spectatorMode: spectatorMode === 'selected' ? 'selected' : 'none',
-    spectatorIds: spectatorMode === 'selected' ? [...spectatorIds] : [],
-    deadline: deadline || null,
+    spectatorIds: spectatorMode === 'selected' ? [...normalizedSpectatorIds] : [],
+    deadline: deadline == null ? null : deadline,
     status: 'open',
     createdAt: now(),
     closedAt: null,
@@ -500,9 +585,10 @@ function createTicket(payload) {
   }
   db.tickets.unshift(ticket)
 
-  approverIds.forEach((uidx) => {
+  normalizedApproverIds.forEach((uidx) => {
     if (uidx === user.id) return
     notify(db, uidx, {
+      circleId: circle.id,
       type: 'ticket_assign',
       title: '有新工单待你处理',
       body: `${user.nickname} 发起了「${ticket.title}」`,
@@ -511,8 +597,9 @@ function createTicket(payload) {
   })
   if (ticket.spectatorMode === 'selected') {
     ticket.spectatorIds.forEach((sid) => {
-      if (sid === user.id || approverIds.includes(sid)) return
+      if (sid === user.id || normalizedApproverIds.includes(sid)) return
       notify(db, sid, {
+        circleId: circle.id,
         type: 'ticket_spectate',
         title: '有工单可围观',
         body: `${user.nickname} 分享了「${ticket.title}」`,
@@ -526,6 +613,7 @@ function createTicket(payload) {
 
 function canViewTicket(db, ticket, userId) {
   if (!ticket) return false
+  if (!getMembership(db, userId, ticket.circleId)) return false
   if (ticket.creatorId === userId) return true
   if (ticket.approverIds.includes(userId)) return true
   if (ticket.spectatorMode === 'selected' && ticket.spectatorIds.includes(userId)) return true
@@ -613,11 +701,11 @@ function getTicket(ticketId) {
   const db = readDb()
   const ticket = db.tickets.find((t) => t.id === ticketId)
   if (!ticket || !canViewTicket(db, ticket, user.id)) throw new Error('无权查看该工单')
-  checkDeadlineReminders(db, ticket, user.id)
   return {
     ticket: enrichTicket(db, ticket),
     canDecide:
       ticket.status === 'open' &&
+      ticket.creatorId !== user.id &&
       ticket.approverIds.includes(user.id) &&
       (ticket.decisions[user.id] || {}).status === 'pending',
     canComment: canCommentTicket(ticket, user.id),
@@ -626,19 +714,34 @@ function getTicket(ticketId) {
   }
 }
 
-function checkDeadlineReminders(db, ticket, userId) {
-  if (!ticket.deadline || ticket.status !== 'open') return
-  if (Date.now() < ticket.deadline) return
-  const key = `deadline_reminded_${ticket.id}_${userId}`
-  if (wx.getStorageSync(key)) return
-  notify(db, userId, {
-    type: 'deadline',
-    title: '工单已到截止时间',
-    body: `「${ticket.title}」已到截止时间，提醒发起人尽快关单。`,
-    ticketId: ticket.id
+/**
+ * 到期提醒：在进入首页时扫描当前圈子的开放工单，只提醒发起人一次。
+ * 这仍不是后台定时能力；正式版本由云函数定时触发器负责。
+ */
+function runDeadlineReminders() {
+  const { circle } = getActiveCircle()
+  if (!circle) return 0
+  const db = readDb()
+  const deadlineNow = now()
+  let created = 0
+  db.tickets.forEach((ticket) => {
+    if (ticket.circleId !== circle.id || ticket.status !== 'open') return
+    if (!ticket.deadline || ticket.deadline > deadlineNow) return
+    const key = `deadline_reminded_${ticket.id}`
+    if (wx.getStorageSync(key)) return
+    if (!getMembership(db, ticket.creatorId, ticket.circleId)) return
+    notify(db, ticket.creatorId, {
+      circleId: ticket.circleId,
+      type: 'deadline',
+      title: '工单已到截止时间',
+      body: `「${ticket.title}」已到截止时间，请尽快关单。`,
+      ticketId: ticket.id
+    })
+    wx.setStorageSync(key, 1)
+    created += 1
   })
-  wx.setStorageSync(key, 1)
-  writeDb(db)
+  if (created) writeDb(db)
+  return created
 }
 
 function decideTicket(ticketId, status, note = '') {
@@ -649,6 +752,8 @@ function decideTicket(ticketId, status, note = '') {
   const db = readDb()
   const ticket = db.tickets.find((t) => t.id === ticketId)
   if (!ticket || ticket.status !== 'open') throw new Error('工单不可审批')
+  if (!getMembership(db, user.id, ticket.circleId)) throw new Error('你已不在该圈子')
+  if (ticket.creatorId === user.id) throw new Error('不能审批自己发起的工单')
   if (!ticket.approverIds.includes(user.id)) throw new Error('你不是指定审批人')
   if ((ticket.decisions[user.id] || {}).status !== 'pending') {
     throw new Error('你已表态过了')
@@ -660,6 +765,7 @@ function decideTicket(ticketId, status, note = '') {
   }
   const labels = { approved: '通过', rejected: '驳回', abstain: '弃权' }
   notify(db, ticket.creatorId, {
+    circleId: ticket.circleId,
     type: 'ticket_decision',
     title: `${user.nickname} 已${labels[status]}`,
     body: `工单「${ticket.title}」收到新表态`,
@@ -674,6 +780,7 @@ function addComment(ticketId, content) {
   const db = readDb()
   const ticket = db.tickets.find((t) => t.id === ticketId)
   if (!ticket) throw new Error('工单不存在')
+  if (!getMembership(db, user.id, ticket.circleId)) throw new Error('你已不在该圈子')
   if (!canCommentTicket(ticket, user.id)) throw new Error('无权评论')
   if (!content || !content.trim()) throw new Error('请输入评论')
   ticket.comments.push({
@@ -686,6 +793,7 @@ function addComment(ticketId, content) {
   watchers.forEach((uidx) => {
     if (uidx === user.id) return
     notify(db, uidx, {
+      circleId: ticket.circleId,
       type: 'ticket_comment',
       title: '工单有新评论',
       body: `${user.nickname}：${content.trim().slice(0, 40)}`,
@@ -701,6 +809,7 @@ function closeTicket(ticketId) {
   const db = readDb()
   const ticket = db.tickets.find((t) => t.id === ticketId)
   if (!ticket) throw new Error('工单不存在')
+  if (!getMembership(db, user.id, ticket.circleId)) throw new Error('你已不在该圈子')
   if (ticket.creatorId !== user.id) throw new Error('仅发起人可关单')
   if (ticket.status === 'closed') throw new Error('已办结')
   Object.keys(ticket.decisions).forEach((uidx) => {
@@ -720,6 +829,7 @@ function closeTicket(ticketId) {
   ])
   watchers.forEach((uidx) => {
     notify(db, uidx, {
+      circleId: ticket.circleId,
       type: 'ticket_closed',
       title: '工单已办结',
       body: `「${ticket.title}」已由发起人关单`,
@@ -743,9 +853,10 @@ function deleteTicket(ticketId) {
 
 /** ---------- Notifications ---------- */
 function listNotifications() {
-  const user = requireUser()
+  const { user, circle } = getActiveCircle()
+  if (!circle) return []
   const db = readDb()
-  return db.notifications.filter((n) => n.userId === user.id)
+  return db.notifications.filter((n) => n.userId === user.id && n.circleId === circle.id)
 }
 
 function unreadCount() {
@@ -753,9 +864,12 @@ function unreadCount() {
 }
 
 function markNotificationRead(id) {
-  const user = requireUser()
+  const { user, circle } = getActiveCircle()
+  if (!circle) return
   const db = readDb()
-  const n = db.notifications.find((x) => x.id === id && x.userId === user.id)
+  const n = db.notifications.find(
+    (x) => x.id === id && x.userId === user.id && x.circleId === circle.id
+  )
   if (n) {
     n.read = true
     writeDb(db)
@@ -763,10 +877,11 @@ function markNotificationRead(id) {
 }
 
 function markAllNotificationsRead() {
-  const user = requireUser()
+  const { user, circle } = getActiveCircle()
+  if (!circle) return
   const db = readDb()
   db.notifications.forEach((n) => {
-    if (n.userId === user.id) n.read = true
+    if (n.userId === user.id && n.circleId === circle.id) n.read = true
   })
   writeDb(db)
 }
@@ -774,6 +889,15 @@ function markAllNotificationsRead() {
 function resetDemoData() {
   wx.removeStorageSync(STORAGE_KEY)
   wx.removeStorageSync(SESSION_KEY)
+  wx.removeStorageSync('youpishi_mock_openid')
+  try {
+    const info = wx.getStorageInfoSync ? wx.getStorageInfoSync() : { keys: [] }
+    ;(info.keys || []).forEach((key) => {
+      if (String(key).startsWith('deadline_reminded_')) wx.removeStorageSync(key)
+    })
+  } catch (e) {
+    // 清理提醒标记失败不影响重置演示数据
+  }
 }
 
 module.exports = {
@@ -783,6 +907,7 @@ module.exports = {
   registerWithInvite,
   loginWithPassword,
   loginWithWechat,
+  bindWechat,
   bindPhonePassword,
   resetPasswordByAdmin,
   logout,
@@ -797,12 +922,14 @@ module.exports = {
   listAllTypesAdmin,
   addType,
   removeType,
+  enableType,
   createInvite,
   listInvites,
   disableInvite,
   createTicket,
   listTickets,
   getTicket,
+  runDeadlineReminders,
   decideTicket,
   addComment,
   closeTicket,
