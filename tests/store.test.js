@@ -243,3 +243,41 @@ test('微信绑定后可以用微信登录到同一账号，且冲突可感知',
   registerAdmin(store, '2')
   assert.throws(() => store.bindWechat(), /已绑定其他账号/)
 })
+
+test('已有账号可以新建第二个圈子并切换', () => {
+  const { store } = loadStore()
+  const admin = registerAdmin(store, '1')
+  const firstCircle = admin.circle
+  const created = store.createCircle({ name: '第二个圈子' })
+  assert.equal(created.circle.ownerId, admin.user.id)
+  assert.ok(created.invite.code)
+  assert.equal(store.getActiveCircle().circle.id, created.circle.id)
+  assert.equal(store.getActiveCircle().isAdmin, true)
+  assert.equal(store.listTypes().length, 6)
+  assert.equal(store.getActiveCircle().circles.length, 2)
+  assert.throws(() => store.createCircle({ name: '第二个圈子' }), /同名圈子/)
+
+  store.switchCircle(firstCircle.id)
+  assert.equal(store.getActiveCircle().circle.id, firstCircle.id)
+})
+
+test('只有管理员可以删除工单', () => {
+  const { store } = loadStore()
+  const admin = registerAdmin(store, '1')
+  store.logout()
+  const joined = registerFriend(store, '2', admin.invite.code)
+  store.logout()
+  loginPhone(store, '13800000002')
+  const ticket = store.createTicket({
+    title: '创建人不能删单',
+    typeId: store.listTypes()[0].id,
+    approverIds: [admin.user.id]
+  })
+  assert.throws(() => store.deleteTicket(ticket.id), /仅管理员可删除工单/)
+  store.logout()
+  loginPhone(store)
+  store.deleteTicket(ticket.id)
+  assert.equal(store.listTickets({ tab: 'all_admin' }).some((item) => item.id === ticket.id), false)
+  assert.equal(store.getActiveCircle().user.id, admin.user.id)
+  assert.ok(joined.circleId)
+})

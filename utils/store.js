@@ -106,6 +106,26 @@ function getMockOpenid() {
   return openid
 }
 
+function createInviteRecord(db, circleId, createdBy) {
+  let code = randomInviteCode()
+  let attempts = 0
+  while (db.invites.some((invite) => String(invite.code).toUpperCase() === code) && attempts < 1000) {
+    code = randomInviteCode()
+    attempts += 1
+  }
+  const invite = {
+    id: uid('inv'),
+    code,
+    circleId,
+    createdBy,
+    usedCount: 0,
+    active: true,
+    createdAt: now()
+  }
+  db.invites.push(invite)
+  return invite
+}
+
 function seedTypes(db, circleId) {
   DEFAULT_TYPES.forEach((name, i) => {
     db.types.push({
@@ -150,17 +170,7 @@ function registerAdmin({ phone, password, nickname, avatar, emoji, circleName })
     joinedAt: now()
   })
   seedTypes(db, circle.id)
-
-  const invite = {
-    id: uid('inv'),
-    code: randomInviteCode(),
-    circleId: circle.id,
-    createdBy: user.id,
-    usedCount: 0,
-    active: true,
-    createdAt: now()
-  }
-  db.invites.push(invite)
+  const invite = createInviteRecord(db, circle.id, user.id)
   writeDb(db)
   setSession({ userId: user.id, circleId: circle.id })
   return { user, circle, invite }
@@ -306,6 +316,35 @@ function switchCircle(circleId) {
   const session = getSession()
   session.circleId = circleId
   setSession(session)
+}
+
+function createCircle({ name } = {}) {
+  const user = requireUser()
+  const circleName = String(name || '').trim()
+  if (!circleName) throw new Error('请输入圈子名称')
+  const db = readDb()
+  if (userCircles(db, user.id).some((item) => item.name === circleName)) {
+    throw new Error('你已经有一个同名圈子')
+  }
+  const circle = {
+    id: uid('circle'),
+    name: circleName,
+    ownerId: user.id,
+    createdAt: now()
+  }
+  db.circles.push(circle)
+  db.memberships.push({
+    id: uid('mem'),
+    userId: user.id,
+    circleId: circle.id,
+    role: 'admin',
+    joinedAt: now()
+  })
+  seedTypes(db, circle.id)
+  const invite = createInviteRecord(db, circle.id, user.id)
+  writeDb(db)
+  setSession({ userId: user.id, circleId: circle.id })
+  return { circle, invite }
 }
 
 function joinCircleByInvite(inviteCode) {
@@ -480,16 +519,7 @@ function createInvite() {
   const { user, circle, isAdmin: admin } = getActiveCircle()
   if (!admin) throw new Error('无管理员权限')
   const db = readDb()
-  const invite = {
-    id: uid('inv'),
-    code: randomInviteCode(),
-    circleId: circle.id,
-    createdBy: user.id,
-    usedCount: 0,
-    active: true,
-    createdAt: now()
-  }
-  db.invites.push(invite)
+  const invite = createInviteRecord(db, circle.id, user.id)
   writeDb(db)
   return invite
 }
@@ -841,11 +871,11 @@ function closeTicket(ticketId) {
 }
 
 function deleteTicket(ticketId) {
-  const { user, circle, isAdmin: admin } = getActiveCircle()
+  const { circle, isAdmin: admin } = getActiveCircle()
   const db = readDb()
   const ticket = db.tickets.find((t) => t.id === ticketId)
   if (!ticket || ticket.circleId !== circle.id) throw new Error('工单不存在')
-  if (!admin && ticket.creatorId !== user.id) throw new Error('无权删除')
+  if (!admin) throw new Error('仅管理员可删除工单')
   db.tickets = db.tickets.filter((t) => t.id !== ticketId)
   db.notifications = db.notifications.filter((n) => n.ticketId !== ticketId)
   writeDb(db)
@@ -912,6 +942,7 @@ module.exports = {
   resetPasswordByAdmin,
   logout,
   switchCircle,
+  createCircle,
   joinCircleByInvite,
   updateProfile,
   getActiveCircle,
