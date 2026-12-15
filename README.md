@@ -3,6 +3,7 @@
 > **Palord 项目入口（2026-12-15）**
 > 本目录是项目 **Palord** 的首个工作副本，主体来自「朋友OA」压缩包。当前产品名、界面和数据键仍保留「友批事」，Palord 暂作为项目/工程名；后续是否对外改名待定。
 > - 产品研究、现状判断和后续建议：[docs/Palord-项目研究.md](docs/Palord-项目研究.md)
+> - 整改前审计、P0 问题和整改顺序：[docs/Palord-整改前审计.md](docs/Palord-整改前审计.md)
 > - 本次 4 个原始输入文件：[reference/2026-12-15友批事/](reference/2026-12-15友批事/)
 > - 原始文件校验值：[reference/SHA256SUMS.txt](reference/SHA256SUMS.txt)
 
