@@ -1,7 +1,21 @@
 {
   "description": "友批事 - 朋友圈审批小程序",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "reference" },
+      { "type": "folder", "value": "docs" },
+      { "type": "folder", "value": "demo" },
+      { "type": "folder", "value": "tests" },
+      { "type": "folder", "value": "tools" },
+      { "type": "folder", "value": ".github" },
+      { "type": "folder", "value": "node_modules" },
+      { "type": "file", "value": "README.md" },
+      { "type": "file", "value": "CONTRIBUTING.md" },
+      { "type": "file", "value": ".gitignore" },
+      { "type": "file", "value": ".gitattributes" },
+      { "type": "file", "value": "package.json" },
+      { "type": "file", "value": "project.private.config.json" }
+    ],
     "include": []
   },
   "setting": {
@@ -45,7 +59,7 @@
     "condition": false
   },
   "compileType": "miniprogram",
-  "libVersion": "3.5.5",
+  "libVersion": "3.17.5",
   "appid": "wxd27a61e8fd9cc2e0",
   "projectname": "友批事",
   "condition": {},

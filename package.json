@@ -1,0 +1,13 @@
+{
+  "name": "palord-miniprogram",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Palord / 友批事 微信小程序本地演示版",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node tools/check-syntax.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

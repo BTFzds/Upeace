@@ -5,3 +5,8 @@ project.private.config.json
 *.log
 .idea/
 .vscode/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
