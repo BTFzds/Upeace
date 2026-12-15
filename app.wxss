@@ -190,9 +190,15 @@ view, text, button, input, textarea, image {
   color: var(--ok);
 }
 
-.tag.reject {
+.tag.reject,
+.tag.rejected {
   background: #f4d7d7;
   color: var(--reject);
+}
+
+.tag.approved {
+  background: #d9efe4;
+  color: var(--ok);
 }
 
 .tag.abstain {

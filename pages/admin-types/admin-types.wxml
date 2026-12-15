@@ -13,5 +13,6 @@
       <text class="tag {{item.active?'ok':'abstain'}}">{{item.active?'启用':'已停用'}}</text>
     </view>
     <text class="danger" wx:if="{{item.active}}" data-id="{{item.id}}" bindtap="remove">停用</text>
+    <text class="enable" wx:else data-id="{{item.id}}" bindtap="enable">启用</text>
   </view>
 </view>

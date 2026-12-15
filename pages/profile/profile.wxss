@@ -39,6 +39,19 @@
   color: #8b1e2d;
 }
 
+.circle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx dashed #ebd6cb;
+  font-size: 28rpx;
+}
+
+.circle-row:last-child {
+  border-bottom: none;
+}
+
 .tip {
   margin-top: 28rpx;
   text-align: center;

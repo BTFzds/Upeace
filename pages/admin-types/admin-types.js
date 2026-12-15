@@ -35,5 +35,14 @@ Page({
     } catch (err) {
       wx.showToast({ title: err.message || '失败', icon: 'none' })
     }
+  },
+
+  enable(e) {
+    try {
+      store.enableType(e.currentTarget.dataset.id)
+      this.reload()
+    } catch (err) {
+      wx.showToast({ title: err.message || '失败', icon: 'none' })
+    }
   }
 })

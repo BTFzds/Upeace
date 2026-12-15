@@ -41,6 +41,26 @@
   gap: 12rpx;
 }
 
+.person .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6rpx;
+  max-width: 60%;
+}
+
+.decision-note {
+  font-size: 22rpx;
+  color: #6b554c;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.decision-time {
+  font-size: 20rpx;
+  color: #b39a8f;
+}
+
 .av {
   width: 56rpx;
   height: 56rpx;
@@ -73,6 +93,9 @@
 }
 
 .cmt-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 22rpx;
   color: #9a7b6f;
   margin-bottom: 6rpx;

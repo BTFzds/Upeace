@@ -6,6 +6,7 @@
       <view class="info">
         <view class="name">{{user.emoji}} {{user.nickname}}</view>
         <view class="muted">{{user.phone || '未绑定手机号'}}</view>
+        <view class="muted">{{user.openid ? '微信已绑定' : '微信未绑定'}}</view>
         <view class="muted">{{circleName}}</view>
       </view>
     </view>
@@ -13,6 +14,21 @@
       <view class="chip" bindtap="editNick">改昵称</view>
       <view class="chip" bindtap="changeAvatar">换头像</view>
       <view class="chip" bindtap="bindPhone" wx:if="{{!user.phone}}">绑定手机号密码</view>
+      <view class="chip" bindtap="bindWechat" wx:if="{{!user.openid}}">绑定当前微信</view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx;" wx:if="{{circles.length > 1}}">
+    <view class="section-title">我的圈子</view>
+    <view
+      class="circle-row"
+      wx:for="{{circles}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="switchCircle"
+    >
+      <text>{{item.name}}</text>
+      <text class="tag" wx:if="{{item.current}}">当前</text>
     </view>
   </view>
 

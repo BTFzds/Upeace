@@ -18,7 +18,13 @@ Page({
   onShow() {
     if (!getApp().ensureLogin()) return
     this.bootstrap()
+    try {
+      store.runDeadlineReminders()
+    } catch (e) {
+      // 提醒失败不影响进入首页
+    }
     this.reload()
+    getApp().refreshBadge()
   },
 
   bootstrap() {

@@ -14,7 +14,7 @@ function chooseAndCompress({ count = 9, sizeType = ['compressed'] } = {}) {
           const files = []
           for (const f of res.tempFiles) {
             const path = await compressIfNeeded(f.tempFilePath, f.size)
-            files.push(path)
+            files.push(await persistFile(path))
           }
           resolve(files)
         } catch (e) {
@@ -41,7 +41,36 @@ function compressIfNeeded(filePath, size) {
   })
 }
 
+/**
+ * 把临时文件落到小程序本地持久目录。
+ * 这能保证同一台设备重启后图片还在；多设备共享仍由后续云存储负责。
+ */
+function persistFile(filePath) {
+  return new Promise((resolve) => {
+    if (!wx.getFileSystemManager || !wx.getFileSystemManager().saveFile) {
+      resolve(filePath)
+      return
+    }
+    wx.getFileSystemManager().saveFile({
+      tempFilePath: filePath,
+      success: (res) => resolve(res.savedFilePath || filePath),
+      fail: () => resolve(filePath)
+    })
+  })
+}
+
+function removeSavedFile(filePath) {
+  if (!filePath || !wx.getFileSystemManager || !wx.getFileSystemManager().removeSavedFile) return
+  wx.getFileSystemManager().removeSavedFile({
+    filePath,
+    success() {},
+    fail() {}
+  })
+}
+
 module.exports = {
   chooseAndCompress,
-  compressIfNeeded
+  compressIfNeeded,
+  persistFile,
+  removeSavedFile
 }

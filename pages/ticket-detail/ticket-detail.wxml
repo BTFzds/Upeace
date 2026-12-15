@@ -12,6 +12,7 @@
     </view>
     <view class="summary" wx:if="{{ticket.summary}}">{{ticket.summary}}</view>
     <view class="muted" wx:if="{{deadlineText}}">截止：{{deadlineText}}（到期仅提醒）</view>
+    <view class="muted" wx:if="{{closedText}}">办结：{{closedText}}</view>
 
     <view class="img-row" wx:if="{{ticket.images.length}}">
       <image
@@ -33,7 +34,11 @@
         <view wx:else class="av emoji">{{item.emoji || '🙂'}}</view>
         <text>{{item.nickname}}</text>
       </view>
-      <text class="tag {{item.decision.status}}">{{statusMap[item.decision.status]}}</text>
+      <view class="right">
+        <text class="tag {{item.decision.status}}">{{statusMap[item.decision.status]}}</text>
+        <text class="decision-note" wx:if="{{item.decision.note}}">附言：{{item.decision.note}}</text>
+        <text class="decision-time" wx:if="{{item.decisionTimeText}}">{{item.decisionTimeText}}</text>
+      </view>
     </view>
     <view class="muted" wx:if="{{ticket.spectatorMode==='selected'}}" style="margin-top:12rpx;">
       围观：{{spectatorText}}
@@ -57,7 +62,10 @@
     <view class="section-title">评论</view>
     <block wx:if="{{ticket.comments.length}}">
       <view class="cmt" wx:for="{{ticket.comments}}" wx:key="id">
-        <view class="cmt-h">{{item.user.emoji}} {{item.user.nickname}}</view>
+        <view class="cmt-h">
+          <text>{{item.user.emoji}} {{item.user.nickname}}</text>
+          <text>{{item.timeText}}</text>
+        </view>
         <view>{{item.content}}</view>
       </view>
     </block>

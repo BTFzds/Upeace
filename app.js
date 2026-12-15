@@ -16,6 +16,31 @@ App({
     this.store = store
   },
 
+  onShow() {
+    this.refreshBadge()
+  },
+
+  refreshBadge() {
+    try {
+      if (!store.currentUser()) {
+        wx.removeTabBarBadge({ index: 1, fail() {} })
+        return
+      }
+      const count = store.unreadCount()
+      if (count > 0) {
+        wx.setTabBarBadge({
+          index: 1,
+          text: count > 99 ? '99+' : String(count),
+          fail() {}
+        })
+      } else {
+        wx.removeTabBarBadge({ index: 1, fail() {} })
+      }
+    } catch (e) {
+      // TabBar 在登录页等非 tab 页面可能不可用，静默失败即可
+    }
+  },
+
   ensureLogin() {
     const user = store.currentUser()
     if (!user) {

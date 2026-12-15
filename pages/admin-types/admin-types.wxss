@@ -13,3 +13,8 @@
   color: #8b1e2d;
   font-size: 24rpx;
 }
+
+.enable {
+  color: #2f6b4f;
+  font-size: 24rpx;
+}

@@ -5,15 +5,24 @@
       <view wx:else class="av emoji">{{item.emoji || '🙂'}}</view>
       <view>
         <view class="name">{{item.nickname}}</view>
-        <view class="muted">{{item.phone || '未绑手机'}} · {{item.role==='admin'?'管理员':'成员'}}</view>
+        <view class="muted">{{item.phone || '未绑手机'}} · {{item.role==='admin'?'管理员':'成员'}}<text wx:if="{{item.isOwner}}"> · 创建人</text></view>
       </view>
     </view>
     <view class="ops">
-      <text bindtap="toggleRole" data-id="{{item.id}}" data-role="{{item.role}}">
-        {{item.role==='admin'?'降为成员':'升为管理员'}}
-      </text>
-      <text bindtap="resetPwd" data-id="{{item.id}}">重置密码</text>
-      <text class="danger" bindtap="remove" data-id="{{item.id}}">移除</text>
+      <text
+        wx:if="{{!item.isOwner && !item.isSelf}}"
+        bindtap="toggleRole"
+        data-id="{{item.id}}"
+        data-role="{{item.role}}"
+      >{{item.role==='admin'?'降为成员':'升为管理员'}}</text>
+      <text wx:if="{{item.phone && !item.isSelf}}" bindtap="resetPwd" data-id="{{item.id}}">重置密码</text>
+      <text
+        wx:if="{{!item.isOwner && !item.isSelf}}"
+        class="danger"
+        bindtap="remove"
+        data-id="{{item.id}}"
+      >移除</text>
+      <text wx:if="{{item.isSelf}}" class="muted">当前账号</text>
     </view>
   </view>
 </view>

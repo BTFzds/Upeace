@@ -11,6 +11,7 @@ Page({
       timeText: formatTime(n.createdAt)
     }))
     this.setData({ list })
+    getApp().refreshBadge()
   },
 
   markAll() {
@@ -21,6 +22,7 @@ Page({
   open(e) {
     const { id, ticket } = e.currentTarget.dataset
     store.markNotificationRead(id)
+    getApp().refreshBadge()
     if (ticket) {
       wx.navigateTo({ url: `/pages/ticket-detail/ticket-detail?id=${ticket}` })
     } else {

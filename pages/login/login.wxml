@@ -24,7 +24,7 @@
     </block>
 
     <block wx:else>
-      <view class="wx-tip muted">演示环境会模拟微信身份；正式上线接入 wx.login + 云开发即可。</view>
+      <view class="wx-tip muted">演示环境会模拟微信身份；正式上线接入 wx.login + 云开发即可。已用手机号注册过的账号，请先手机号登录并在「我的」绑定当前微信，避免出现两个账号。</view>
       <button class="btn btn-primary" bindtap="onWxLogin">微信一键登录</button>
     </block>
 

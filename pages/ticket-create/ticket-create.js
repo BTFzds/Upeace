@@ -1,5 +1,5 @@
 const store = require('../../utils/store')
-const { chooseAndCompress } = require('../../utils/image')
+const { chooseAndCompress, removeSavedFile } = require('../../utils/image')
 
 Page({
   data: {
@@ -37,17 +37,21 @@ Page({
 
   toggleApprover(e) {
     const id = e.currentTarget.dataset.id
-    const friends = this.data.friends.map((f) =>
-      f.id === id ? { ...f, selected: !f.selected } : f
-    )
+    const friends = this.data.friends.map((f) => {
+      if (f.id !== id) return f
+      const selected = !f.selected
+      return { ...f, selected, spectate: selected ? false : f.spectate }
+    })
     this.setData({ friends })
   },
 
   toggleSpectator(e) {
     const id = e.currentTarget.dataset.id
-    const friends = this.data.friends.map((f) =>
-      f.id === id ? { ...f, spectate: !f.spectate } : f
-    )
+    const friends = this.data.friends.map((f) => {
+      if (f.id !== id) return f
+      const spectate = !f.spectate
+      return { ...f, spectate, selected: spectate ? false : f.selected }
+    })
     this.setData({ friends })
   },
 
@@ -61,7 +65,8 @@ Page({
 
   removeImg(e) {
     const images = this.data.images.slice()
-    images.splice(e.currentTarget.dataset.index, 1)
+    const [removed] = images.splice(e.currentTarget.dataset.index, 1)
+    removeSavedFile(removed)
     this.setData({ images })
   },
 

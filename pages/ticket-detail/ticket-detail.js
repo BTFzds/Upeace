@@ -12,6 +12,7 @@ Page({
     comment: '',
     createdText: '',
     deadlineText: '',
+    closedText: '',
     spectatorText: '',
     statusMap: {
       pending: '待处理',
@@ -34,15 +35,29 @@ Page({
     try {
       const res = store.getTicket(this.data.id)
       const spectators = (res.ticket.spectators || []).filter(Boolean)
+      const ticket = {
+        ...res.ticket,
+        approvers: res.ticket.approvers.map((item) => ({
+          ...item,
+          decisionTimeText:
+            item.decision && item.decision.at ? formatTime(item.decision.at) : ''
+        })),
+        comments: res.ticket.comments.map((item) => ({
+          ...item,
+          timeText: formatTime(item.createdAt)
+        }))
+      }
       this.setData({
-        ticket: res.ticket,
+        ticket,
         canDecide: res.canDecide,
         canComment: res.canComment,
         canClose: res.canClose,
         createdText: formatTime(res.ticket.createdAt),
         deadlineText: res.ticket.deadline ? formatTime(res.ticket.deadline) : '',
+        closedText: res.ticket.closedAt ? formatTime(res.ticket.closedAt) : '',
         spectatorText: spectators.map((s) => s.nickname).join('、') || '无'
       })
+      getApp().refreshBadge()
     } catch (e) {
       wx.showToast({ title: e.message || '加载失败', icon: 'none' })
     }

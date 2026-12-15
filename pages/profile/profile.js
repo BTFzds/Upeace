@@ -1,21 +1,27 @@
 const store = require('../../utils/store')
-const { chooseAndCompress } = require('../../utils/image')
+const { chooseAndCompress, removeSavedFile } = require('../../utils/image')
 
 Page({
   data: {
     user: {},
     circleName: '',
-    isAdmin: false
+    isAdmin: false,
+    circles: []
   },
 
   onShow() {
     if (!getApp().ensureLogin()) return
-    const { user, circle, isAdmin } = store.getActiveCircle()
+    const { user, circle, circles, isAdmin } = store.getActiveCircle()
     this.setData({
       user,
       circleName: circle ? circle.name : '未加入朋友圈',
-      isAdmin
+      isAdmin,
+      circles: circles.map((item) => ({
+        ...item,
+        current: !!circle && item.id === circle.id
+      }))
     })
+    getApp().refreshBadge()
   },
 
   editNick() {
@@ -33,12 +39,35 @@ Page({
 
   async changeAvatar() {
     try {
+      const oldAvatar = this.data.user.avatar
       const files = await chooseAndCompress({ count: 1 })
       if (files[0]) {
         store.updateProfile({ avatar: files[0] })
+        if (oldAvatar && oldAvatar !== files[0]) removeSavedFile(oldAvatar)
         this.onShow()
       }
     } catch (e) {}
+  },
+
+  bindWechat() {
+    try {
+      store.bindWechat()
+      wx.showToast({ title: '微信已绑定', icon: 'success' })
+      this.onShow()
+    } catch (e) {
+      wx.showToast({ title: e.message || '绑定失败', icon: 'none' })
+    }
+  },
+
+  switchCircle(e) {
+    try {
+      store.switchCircle(e.currentTarget.dataset.id)
+      const { circle } = store.getActiveCircle()
+      wx.showToast({ title: `已进入${circle.name}`, icon: 'none' })
+      this.onShow()
+    } catch (err) {
+      wx.showToast({ title: err.message || '切换失败', icon: 'none' })
+    }
   },
 
   bindPhone() {
@@ -80,6 +109,7 @@ Page({
 
   logout() {
     store.logout()
+    getApp().refreshBadge()
     wx.reLaunch({ url: '/pages/login/login' })
   }
 })
