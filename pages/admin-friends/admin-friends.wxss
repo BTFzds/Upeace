@@ -1,5 +1,5 @@
 .person {
-  padding: 28rpx 0 26rpx;
+  padding: 26rpx 0;
   border-bottom: 1rpx solid var(--line);
 }
 
@@ -16,11 +16,11 @@
 
 .av {
   flex-shrink: 0;
-  width: 72rpx;
-  height: 72rpx;
+  width: 74rpx;
+  height: 74rpx;
   border: 1rpx solid var(--line);
   border-radius: 50%;
-  background: #eae3d8;
+  background: #f0dfc9;
 }
 
 .av.emoji {

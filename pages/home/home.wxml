@@ -1,11 +1,11 @@
 <view class="page home-page">
   <view class="top-bar">
     <view class="header-copy">
-      <view class="eyebrow">当前圈子</view>
-      <view class="circle-name">{{circleName || '未加入朋友圈'}}</view>
+      <view class="eyebrow">我们的小圈子</view>
+      <view class="circle-name">{{circleName || '还没有小圈子'}}</view>
       <view class="muted">{{userName}}</view>
     </view>
-    <view class="compose" bindtap="goCreate">发起</view>
+    <view class="compose" bindtap="goCreate">＋ 发起</view>
   </view>
 
   <view class="view-tabs">
@@ -31,6 +31,6 @@
   </block>
   <view wx:else class="empty-wrap">
     <view class="empty-title">还没有工单</view>
-    <view class="empty-sub">把一件小事交给朋友，认真批一下。</view>
+    <view class="empty-sub">把一件小事交给朋友，一起定个主意。</view>
   </view>
 </view>

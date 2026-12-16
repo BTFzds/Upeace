@@ -1,8 +1,8 @@
 <view class="page login-page">
   <view class="hero">
-    <image class="logo" src="/images/logo.jpg" mode="aspectFit" />
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
     <view class="brand-title">友批事</view>
-    <view class="brand-sub">朋友之间的小决定，也值得正式一点。</view>
+    <view class="brand-sub">朋友之间的小决定，也值得认真商量。</view>
   </view>
 
   <view class="card form-card">

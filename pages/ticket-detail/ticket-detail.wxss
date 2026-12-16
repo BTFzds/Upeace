@@ -1,12 +1,12 @@
 .detail-meta {
   display: flex;
   align-items: center;
-  gap: 18rpx;
-  margin-bottom: 18rpx;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
 }
 
 .meta-type {
-  color: var(--muted);
+  color: var(--accent);
   font-size: 21rpx;
   letter-spacing: 2rpx;
 }
@@ -14,13 +14,17 @@
 .meta-state {
   display: inline-flex;
   align-items: center;
-  color: var(--muted);
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--sun-soft);
+  color: var(--warn);
   font-size: 21rpx;
   letter-spacing: 1rpx;
 }
 
 .meta-state.open {
-  color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .meta-state.open::before {
@@ -28,7 +32,7 @@
   display: inline-block;
   width: 8rpx;
   height: 8rpx;
-  margin-right: 10rpx;
+  margin-right: 9rpx;
   border-radius: 50%;
   background: var(--accent);
 }
@@ -50,9 +54,11 @@
 }
 
 .summary {
-  margin-top: 28rpx;
-  padding-left: 24rpx;
-  border-left: 2rpx solid var(--line-strong);
+  margin-top: 26rpx;
+  padding: 24rpx 26rpx;
+  border-left: 6rpx solid var(--sun);
+  border-radius: 20rpx;
+  background: var(--surface-2);
   color: var(--ink-2);
   font-size: 28rpx;
   line-height: 1.75;
@@ -70,21 +76,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 18rpx;
-  margin-top: 30rpx;
+  margin-top: 28rpx;
 }
 
 .img-row image {
   width: calc((100% - 18rpx) / 2);
   height: 360rpx;
-  border-radius: 4rpx;
   border: 1rpx solid var(--line);
+  border-radius: 20rpx;
 }
 
 .person {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22rpx 0;
+  padding: 24rpx 0;
   border-bottom: 1rpx solid var(--line);
 }
 
@@ -108,11 +114,11 @@
 }
 
 .av {
-  width: 58rpx;
-  height: 58rpx;
-  border-radius: 50%;
+  width: 60rpx;
+  height: 60rpx;
   border: 1rpx solid var(--line);
-  background: #eae3d8;
+  border-radius: 50%;
+  background: #f0dfc9;
 }
 
 .av.emoji {
@@ -141,7 +147,7 @@
 .decide-row {
   display: flex;
   gap: 14rpx;
-  margin-top: 28rpx;
+  margin-top: 18rpx;
 }
 
 .decide-row .btn {
@@ -153,7 +159,7 @@
 }
 
 .cmt {
-  padding: 22rpx 0;
+  padding: 24rpx 0;
   border-bottom: 1rpx solid var(--line);
 }
 
@@ -180,10 +186,12 @@
 .cmt-box {
   display: flex;
   align-items: center;
-  gap: 22rpx;
+  gap: 18rpx;
   margin-top: 24rpx;
-  padding: 6rpx 0 4rpx;
-  border-top: 1rpx solid var(--line);
+  padding: 14rpx 18rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  background: var(--surface-2);
 }
 
 .cmt-box .field-input {
@@ -196,11 +204,12 @@
   width: auto;
   height: 72rpx;
   padding: 0 28rpx;
+  border-radius: 18rpx;
   font-size: 24rpx;
 }
 
 .actions {
-  margin-top: 36rpx;
+  margin-top: 28rpx;
 }
 
 .action-note {

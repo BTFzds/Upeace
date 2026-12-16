@@ -1,20 +1,21 @@
 .register-page {
-  padding-top: 64rpx;
+  padding-top: 56rpx;
 }
 
 .register-page .page-sub {
-  margin-bottom: 42rpx;
+  margin-bottom: 32rpx;
 }
 
 .register-page .card {
-  padding-top: 34rpx;
+  padding-top: 32rpx;
+  margin-bottom: 0;
 }
 
 .avatar-panel {
   display: flex;
   align-items: center;
-  gap: 28rpx;
-  margin-bottom: 20rpx;
+  gap: 26rpx;
+  margin-bottom: 18rpx;
 }
 
 .avatar-wrap {
@@ -24,7 +25,7 @@
   overflow: hidden;
   border: 1rpx solid var(--line-strong);
   border-radius: 50%;
-  background: #eae3d8;
+  background: #f0dfc9;
 }
 
 .avatar {
@@ -59,6 +60,7 @@
   height: 56rpx;
   border: 1rpx solid var(--line);
   border-radius: 50%;
+  background: var(--surface-2);
   font-size: 28rpx;
 }
 
@@ -68,9 +70,9 @@
 }
 
 .register-page .field {
-  margin-top: 6rpx;
+  margin-top: 0;
 }
 
 .register-page .btn {
-  margin-top: 36rpx;
+  margin-top: 16rpx;
 }

@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="eyebrow">管理后台</view>
+  <view class="eyebrow">圈子里的事</view>
   <view class="page-title">{{circleName}}</view>
 
   <view class="card menu">

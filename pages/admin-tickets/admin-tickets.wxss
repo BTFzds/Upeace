@@ -1,3 +1,11 @@
+.page > .field {
+  margin-bottom: 22rpx;
+  border-color: var(--line);
+  border-radius: 22rpx;
+  background: var(--surface);
+  box-shadow: 0 6rpx 18rpx var(--shadow);
+}
+
 .wrap {
   margin: 0;
 }

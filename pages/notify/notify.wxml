@@ -1,9 +1,9 @@
 <view class="page">
   <view class="top">
-    <view class="eyebrow">通知</view>
+    <view class="eyebrow">小圈子消息</view>
     <text class="link" bindtap="markAll" wx:if="{{list.length}}">全部已读</text>
   </view>
-  <view class="muted note">仅显示当前圈子的消息。</view>
+  <view class="muted note">只放这个小圈子的消息。</view>
 
   <block wx:if="{{list.length}}">
     <view
@@ -24,6 +24,6 @@
   </block>
   <view wx:else class="empty-wrap">
     <view class="empty-title">暂时没有消息</view>
-    <view class="empty-sub">有新动静时会出现在这里。</view>
+    <view class="empty-sub">有新动静时，会轻轻放在这里。</view>
   </view>
 </view>

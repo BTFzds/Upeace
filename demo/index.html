@@ -6,25 +6,34 @@
   <title>友批事 · 产品预览</title>
   <style>
     :root {
-      --paper: #f4f1ea;
-      --surface: #fcfaf5;
-      --ink: #1e1c19;
-      --ink-2: #4c4841;
-      --muted: #837c71;
-      --faint: #aba395;
-      --line: #ddd6ca;
-      --line-strong: #c8bfb1;
-      --accent: #8b2f22;
-      --accent-soft: #efe2dc;
-      --ok: #355b48;
-      --warn: #88673a;
-      --danger: #8b2f22;
+      --paper: #f8efe2;
+      --paper-deep: #f2dfc5;
+      --surface: #fff9f0;
+      --surface-2: #fbf2e4;
+      --ink: #32241b;
+      --ink-2: #5b4638;
+      --muted: #8e7965;
+      --faint: #b7a28d;
+      --line: #e9d8c3;
+      --line-strong: #d8c0a5;
+      --accent: #a84b31;
+      --accent-strong: #8e3d28;
+      --accent-soft: #f3dac9;
+      --sun: #e7b36d;
+      --sun-soft: #f8e7c8;
+      --ok: #5b7654;
+      --ok-soft: #e7efe1;
+      --warn: #9c7139;
+      --warn-soft: #f4e6cb;
+      --danger: #a74830;
+      --danger-soft: #f6dbd1;
+      --shadow: rgba(101, 65, 32, 0.07);
       --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       /* aliases kept for the demo's older inline styles */
       --cream: var(--paper);
       --crimson: var(--accent);
-      --yellow: #e9e0cf;
+      --yellow: var(--sun-soft);
       --pink: var(--accent-soft);
       --card: var(--surface);
     }
@@ -32,7 +41,10 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: linear-gradient(180deg, rgba(244, 222, 194, 0.9) 0%, rgba(248, 239, 226, 0) 420px);
+      background-repeat: no-repeat;
+      background-size: 100% 420px;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.65;
@@ -68,7 +80,7 @@
     .badge {
       display: inline-block;
       margin-bottom: 14px;
-      color: var(--faint);
+      color: #a07c5a;
       font-size: 11px;
       line-height: 1.4;
       letter-spacing: 3px;
@@ -95,20 +107,21 @@
     .step-btn.active::after {
       content: "";
       position: absolute;
-      left: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 2px;
+      left: 50%;
+      bottom: -2px;
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
       background: var(--accent);
+      transform: translateX(-50%);
     }
     .card {
-      margin: 0 0 8px;
-      padding: 26px 0 6px;
-      border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
+      margin: 0 0 16px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 8px 22px var(--shadow);
     }
     .card::before { display: none; }
     .card h3 {
@@ -141,17 +154,17 @@
       max-width: 100%;
       height: 760px;
       overflow: hidden;
-      border: 6px solid var(--ink);
+      border: 6px solid #3c2a1e;
       border-radius: 30px;
       background: var(--paper);
-      box-shadow: 0 24px 60px rgba(30, 28, 25, 0.08);
+      box-shadow: 0 24px 60px rgba(101, 65, 32, 0.12);
     }
     .notch {
       display: flex;
       align-items: center;
       justify-content: center;
       height: 32px;
-      background: var(--ink);
+      background: #3c2a1e;
       color: var(--paper);
       font-size: 10px;
       letter-spacing: 2px;
@@ -160,7 +173,9 @@
       flex: 1;
       overflow: auto;
       padding: 18px 18px 26px;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: linear-gradient(180deg, rgba(244, 222, 194, 0.78) 0%, rgba(248, 239, 226, 0) 220px);
+      background-repeat: no-repeat;
     }
     .nav {
       display: flex;
@@ -177,10 +192,10 @@
     }
     .pill {
       border: 0;
-      border-radius: 4px;
-      padding: 8px 14px;
-      background: var(--ink);
-      color: var(--paper);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff7ec;
       font-family: var(--sans);
       font-size: 12px;
       line-height: 1.4;
@@ -214,29 +229,31 @@
       background: var(--accent);
     }
     .tcard {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
+      margin-bottom: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
       cursor: pointer;
     }
-    .tcard:hover { opacity: 0.72; }
+    .tcard:hover { opacity: 0.82; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .tag {
       display: inline-flex;
       align-items: center;
-      padding: 1px 7px;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      background: transparent;
-      color: var(--muted);
+      padding: 2px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--sun-soft);
+      color: var(--warn);
       font-size: 10px;
       line-height: 1.6;
       letter-spacing: 0.5px;
     }
-    .tag.y { border-color: rgba(139, 47, 34, 0.28); color: var(--accent); }
-    .tag.ok { border-color: rgba(53, 91, 72, 0.3); color: var(--ok); }
-    .tag.rej { border-color: rgba(139, 47, 34, 0.3); color: var(--danger); }
-    .tag.abs { border-color: rgba(136, 103, 58, 0.3); color: var(--warn); }
+    .tag.y { background: var(--accent-soft); color: var(--accent-strong); }
+    .tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .tag.rej { background: var(--danger-soft); color: var(--danger); }
+    .tag.abs { background: var(--warn-soft); color: var(--warn); }
     .tcard h4 {
       margin: 0 0 4px;
       color: var(--ink);
@@ -249,29 +266,28 @@
     .btn-row { display: flex; gap: 8px; margin-top: 14px; }
     .btn {
       flex: 1;
-      border: 0;
-      border-radius: 4px;
+      border: 1px solid transparent;
+      border-radius: 12px;
       padding: 11px 0;
       font-family: var(--sans);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.2;
       letter-spacing: 1px;
       cursor: pointer;
     }
-    .btn.p { background: var(--ink); color: var(--paper); }
-    .btn.g { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); }
-    .btn.y { background: #e9e0cf; color: var(--ink); }
-    .btn.s { background: var(--accent-soft); color: var(--accent); }
+    .btn.p { background: var(--accent); color: #fff7ec; }
+    .btn.g { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); }
+    .btn.y { background: var(--sun-soft); color: var(--ink); }
+    .btn.s { background: var(--accent-soft); color: var(--accent-strong); }
     .screen .btn { width: 100%; margin-top: 12px; }
     .btn-row .btn { width: auto; margin-top: 0; }
     .field {
-      margin-bottom: 0;
-      padding: 12px 0;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      background: transparent;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
       font-size: 13px;
       line-height: 1.6;
     }
@@ -284,28 +300,28 @@
     }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
     .chip {
-      padding: 5px 9px;
+      padding: 6px 10px;
       border: 1px solid var(--line);
-      border-radius: 3px;
-      background: transparent;
+      border-radius: 10px;
+      background: var(--surface-2);
       color: var(--ink-2);
       font-size: 11px;
       line-height: 1.4;
       cursor: default;
     }
     .chip.on {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--paper);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff7ec;
     }
     .hero-logo {
       display: block;
       width: 92px;
       height: 92px;
-      margin: 10px auto 12px;
+      margin: 8px auto 12px;
       border: 0;
       border-radius: 0;
-      object-fit: cover;
+      object-fit: contain;
     }
     .splash-title {
       color: var(--ink);
@@ -322,7 +338,7 @@
       bottom: 28px;
       z-index: 9;
       padding: 9px 16px;
-      border-radius: 4px;
+      border-radius: 12px;
       background: var(--ink);
       color: var(--paper);
       font-size: 12px;
@@ -334,9 +350,11 @@
     .toast.show { opacity: 1; }
     .note-bar {
       margin-top: 14px;
-      padding: 4px 0 4px 14px;
-      border-left: 2px solid var(--line-strong);
-      background: transparent;
+      padding: 10px 12px;
+      border: 0;
+      border-left: 3px solid var(--sun);
+      border-radius: 10px;
+      background: var(--surface-2);
       color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
@@ -356,15 +374,14 @@
       height: 72px;
       margin: 12px 0;
       border: 1px solid var(--line);
-      border-radius: 3px;
-      background: transparent;
+      border-radius: 12px;
+      background: var(--surface-2);
       color: var(--muted);
       font-size: 11px;
     }
     .screen .card {
       margin-top: 14px;
-      padding: 18px 0 2px;
-      border-top: 1px solid var(--line);
+      padding: 18px;
     }
     .screen .card h3 { font-size: 15px; }
     code { color: var(--ink-2); font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; }
@@ -375,7 +392,7 @@
     <div>
       <div class="badge">产品预览 · 浏览器可点 · 本地演示数据</div>
       <h1>友批事</h1>
-      <p class="sub">把生活里的小决定，交给朋友正式批一下。<br>
+      <p class="sub">把生活里的小决定，交给朋友认真商量。<br>
         左侧是产品故事，右侧是可点的流程。</p>
 
       <div class="steps" id="stepBar"></div>
@@ -413,8 +430,8 @@
         key: 'splash',
         label: '1 认识产品',
         title: '产品定位',
-        body: '把生活里的小决定，交给朋友正式批一下。不是企业 OA，是一张有结论的小单子。',
-        list: ['形态：微信小程序（本页为浏览器 Demo）', '视觉：暖白纸张 + 墨色 + 一点朱砂红', '气质：宋体标题、细线分隔、大量留白'],
+        body: '把生活里的小决定，交给朋友认真商量。不是企业 OA，是一张有结论的小单子。',
+        list: ['形态：微信小程序（本页为浏览器 Demo）', '视觉：奶油纸张 + 陶土红 + 蜂蜜色', '气质：宋体标题、柔和纸片、暖光与留白'],
         note: '真实工程已在仓库；这里用故事线帮合伙人 5 分钟看懂。'
       },
       {
@@ -503,9 +520,9 @@
       if (key === 'splash') {
         screen.innerHTML = `
           <div class="center">
-            <img class="hero-logo" src="logo.jpg" alt="logo" />
+            <img class="hero-logo" src="logo.png" alt="logo" />
             <div class="splash-title">友批事</div>
-            <p class="muted">朋友之间的小决定<br>也值得正式一点</p>
+            <p class="muted">朋友之间的小决定<br>也值得认真商量</p>
           </div>
           <div class="field" style="margin-top:18px;">手机号登录（备用）</div>
           <div class="field">微信登录</div>

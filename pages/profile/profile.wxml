@@ -46,12 +46,21 @@
     </view>
   </view>
 
-  <view class="card menu">
-    <view class="menu-item" bindtap="createCircle">新建圈子</view>
-    <view class="menu-item" bindtap="goJoin">加入其他圈子</view>
-    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goAdmin">管理后台</view>
+  <view class="card">
+    <view class="menu-item" bindtap="createCircle">
+      <text>新建圈子</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goJoin">
+      <text>加入其他圈子</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goAdmin">
+      <text>管理这个圈子</text>
+      <text class="menu-arrow">›</text>
+    </view>
     <view class="menu-item danger" bindtap="logout">退出登录</view>
   </view>
 
-  <view class="muted tip">本地演示版数据保存在本机；正式版由云开发托管。</view>
+  <view class="muted tip">数据先留在这台手机上；接上云开发后，换设备也能接着用。</view>
 </view>

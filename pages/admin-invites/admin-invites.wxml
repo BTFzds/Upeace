@@ -1,13 +1,21 @@
 <view class="page">
-  <button class="btn btn-primary" bindtap="create">生成邀请码</button>
-  <view class="muted invite-note">分享给朋友，注册时填写即可进入当前圈子。</view>
+  <view class="card">
+    <view class="section-title">新的邀请</view>
+    <button class="btn btn-primary" bindtap="create">生成邀请码</button>
+    <view class="muted invite-note">分享给朋友，注册时填写即可进入当前圈子。</view>
+  </view>
 
-  <view class="item" wx:for="{{list}}" wx:key="id">
-    <view class="code">{{item.code}}</view>
-    <view class="muted">已使用 {{item.usedCount}} 次 · {{item.active?'有效':'已停用'}} · {{item.timeText}}</view>
-    <view class="ops">
-      <text bindtap="copy" data-code="{{item.code}}">复制</text>
-      <text class="danger" wx:if="{{item.active}}" data-id="{{item.id}}" bindtap="disable">停用</text>
+  <view class="card" wx:if="{{list.length}}">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="code">{{item.code}}</view>
+      <view class="muted">已使用 {{item.usedCount}} 次 · {{item.active?'有效':'已停用'}} · {{item.timeText}}</view>
+      <view class="ops">
+        <text bindtap="copy" data-code="{{item.code}}">复制</text>
+        <text class="danger" wx:if="{{item.active}}" data-id="{{item.id}}" bindtap="disable">停用</text>
+      </view>
     </view>
+  </view>
+  <view wx:else class="empty-wrap">
+    <view class="empty-title">还没有邀请码</view>
   </view>
 </view>

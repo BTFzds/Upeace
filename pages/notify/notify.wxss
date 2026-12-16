@@ -6,24 +6,26 @@
 }
 
 .note {
-  margin-bottom: 30rpx;
+  margin-bottom: 26rpx;
   font-size: 22rpx;
-}
-
-.link {
-  color: var(--ink);
-  font-size: 22rpx;
-  border-bottom: 1rpx solid var(--line-strong);
-  padding-bottom: 2rpx;
 }
 
 .ntf {
-  padding: 28rpx 0 30rpx;
-  border-bottom: 1rpx solid var(--line);
+  margin-bottom: 16rpx;
+  padding: 26rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  background: var(--surface);
+  box-shadow: 0 8rpx 22rpx var(--shadow);
+}
+
+.ntf.unread {
+  border-color: #e6c5af;
+  background: #fff8ee;
 }
 
 .ntf:active {
-  opacity: 0.7;
+  opacity: 0.82;
 }
 
 .ntf-head {

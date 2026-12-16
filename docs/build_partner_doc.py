@@ -7,10 +7,10 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 
 OUT = Path(__file__).resolve().parent / "友批事-合伙人介绍.docx"
-LOGO = Path(__file__).resolve().parents[1] / "images" / "logo.jpg"
-CRIMSON = RGBColor(0x8B, 0x2F, 0x22)
-INK = RGBColor(0x1E, 0x1C, 0x19)
-MUTED = RGBColor(0x83, 0x7C, 0x71)
+LOGO = Path(__file__).resolve().parents[1] / "images" / "logo.png"
+CRIMSON = RGBColor(0xA8, 0x4B, 0x31)
+INK = RGBColor(0x32, 0x24, 0x1B)
+MUTED = RGBColor(0x8E, 0x79, 0x65)
 
 
 def set_run_font(run, size=11, bold=False, color=INK, name="微软雅黑"):
@@ -111,7 +111,7 @@ def main():
         doc,
         "把公司里「审批工单」那套玩法，搬到朋友圈子：买不买、今天吃什么、聚会、旅游、喝酒……"
         "发起人发单，指定朋友表态（通过 / 驳回 / 弃权），可选围观评论，最后由发起人关单办结。"
-        "产品形态是微信小程序，视觉走暖白纸张、墨色文字、少量朱砂红、宋体标题和细线分隔的极简编辑风，不做成严肃企业软件。",
+        "产品形态是微信小程序，视觉走奶油纸张、可可色文字、陶土红按钮、蜂蜜色点缀、宋体标题和柔和圆角纸片卡片的暖纸编辑风，不做成严肃企业软件。",
     )
 
     # 2
@@ -159,7 +159,7 @@ def main():
             ["结单", "发起人关单；截止仅提醒；未表态→弃权", "已做演示"],
             ["管理", "朋友增减、类型增减、邀请码、删单、全历史、重置密码", "已做演示"],
             ["通知", "站内铃铛；微信提醒列为上线后", "铃铛已做"],
-            ["视觉", "暖白 / 墨色 / 朱砂红；宋体标题；细线分隔；朱砂印章「批」", "基础主题已做"],
+            ["视觉", "奶油纸 / 陶土红 / 蜂蜜色；宋体标题；圆角纸片与暖光；印章「批」", "基础主题已做"],
         ],
     )
 
@@ -179,7 +179,7 @@ def main():
     add_heading(doc, "七、商业与合作可讨论点（开放）")
     add_bullet(doc, "先做熟人工具（免费）还是未来会员/圈子增值？")
     add_bullet(doc, "是否扩展到「情侣决策」「家庭采购」「社团活动」等垂直模板？")
-    add_bullet(doc, "品牌与内容：极简编辑风是否作为传播抓手？")
+    add_bullet(doc, "品牌与内容：暖纸编辑风是否作为传播抓手？")
     add_bullet(doc, "分工建议：产品/运营看 Demo 与本文；技术看小程序与上线清单。")
 
     # 8

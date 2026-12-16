@@ -4,11 +4,11 @@ App({
   globalData: {
     brand: '友批事',
     colors: {
-      paper: '#F4F1EA',
-      ink: '#1E1C19',
-      muted: '#837C71',
-      accent: '#8B2F22',
-      line: '#DDD6CA'
+      paper: '#F8EFE2',
+      ink: '#32241B',
+      muted: '#8E7965',
+      accent: '#A84B31',
+      line: '#E9D8C3'
     }
   },
 
